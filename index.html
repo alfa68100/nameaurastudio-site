@@ -291,7 +291,7 @@ const NEW=new Set([4643419760,4641743988,4641584691,4641173300,4641128838,464108
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=id=>document.getElementById(id);
 const by=id=>P.find(p=>p.id===id);
-const card=p=>`<a class="pc" href="${p.u}"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="300" height="300">${NEW.has(p.id)?'<span class="bd">New</span>':(p.g.includes("couple")?'<span class="bd" style="color:#9b2335">Valentine\'s</span>':'')}</div><h3>${esc(p.t)}</h3><p>${C[p.c]}</p><span class="go">Personalize on Etsy</span></a>`;
+const card=p=>`<a class="pc" href="${p.u}"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="496">${NEW.has(p.id)?'<span class="bd">New</span>':(p.g.includes("couple")?'<span class="bd" style="color:#9b2335">Valentine\'s</span>':'')}</div><h3>${esc(p.t)}</h3><p>${C[p.c]}</p><span class="go">Personalize on Etsy</span></a>`;
 const cats=[["n",13,"Necklaces"],["b",35,"Bracelets"],["r",51,"Rings"],["e",59,"Earrings"],["l",62,"Leather"],["couple",26,"Valentine's"]];
 $("circ").innerHTML=cats.map(([k,i,l])=>`<button data-${k.length>1?"tag":"go"}="${k}"><img src="${P[i].img}" alt="" loading="lazy"><span>${l}</span></button>`).join("");
 $("best").innerHTML=[4588188809,4632452846,4596519039,4641085128,4597511955,4611412642,4641584691,4588160331].map(by).map(card).join("");
