@@ -305,27 +305,20 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-t
 <script>
 {
 const C={n:"Necklaces",b:"Bracelets",r:"Rings",e:"Earrings",l:"Leather"};
-const P=[
-[4610798954,"n","Floral Photo Locket Necklace","mom"],[4610610477,"n","Rotating 360° Photo Necklace","couple"],[4587960741,"n","Vertical Bar Name Necklace","her"],[4604779440,"n","Cross Name Necklace",""],[4604773914,"n","Script Name Necklace","her"],[4598529089,"n","Angel Wing Photo Necklace","memory"],[4597511955,"n","Birth Month Butterfly Name Necklace","her"],[4596952327,"n","Lariat Two-Hearts Name Necklace","her couple"],[4596946984,"n","Crown Name Necklace",""],[4596916657,"n","I Love You Mom Heart Necklace","mom"],
-[4596779469,"n","Rose Name Necklace","her"],[4591008709,"n","CZ Photo Medallion Necklace","memory"],[4590327425,"n","Engraved Bead Cuban Chain Necklace","him"],[4588188809,"n","Heart Photo Locket Necklace","mom couple"],[4588160331,"n","Envelope Photo Locket Necklace","mom"],[4588014988,"n","Heart Name Necklace","her"],[4587907715,"n","Engraved Dog Tag Necklace","him"],[4587892689,"n","Round Glass Photo Locket","mom"],[4585843424,"n","Teardrop Memorial Urn Necklace","memory"],[4585057763,"n","Engraved Guitar Pick Necklace","him"],
-[4584854835,"n","Engraved Heart Photo Locket","mom"],[4584110731,"n","CZ Halo Photo Pendant","memory"],[4642552288,"b","Elastic ID Bar Bracelet","him"],[4638779597,"b","Black Silicone ID Bracelet","him"],[4635102721,"b","Pearl Baby Name Bracelet","kids"],[4632951286,"b","Silicone ID Wristband",""],[4632452846,"b","Couples Cord Bar Bracelets","couple"],[4611412642,"b","Black & Blue ID Link Bracelet","him"],[4632056722,"b","Braided Name Bracelet","him"],[4630447663,"b","Birthstone Name Bangle","her"],
-[4620424119,"b","Cutout Heart Name Bar Bracelet","her"],[4587577684,"b","Baby ID Plate Bracelet","kids"],[4618394106,"b","Tiger Eye Bead Bar Bracelet","him"],[4616360258,"b","Silicone Medical ID Bracelet",""],[4611349729,"b","Baby Birthstone ID Bracelet","kids"],[4597358388,"b","Heart Charm Name Bar Bracelet","her couple"],[4609979193,"b","CZ Link ID Bracelet","her"],[4609733554,"b","Baby Red Heart ID Bracelet","kids"],[4608096101,"b","Two-Tone ID Link Bracelet","him"],[4607560987,"b","Butterfly Charm Name Bracelet","kids"],
-[4607558595,"b","Flower Charm Curved Bar Bracelet","her"],[4606194221,"b","Heart Photo Projection Bracelet","couple"],[4597305357,"b","Baby Bar Bracelet with Charm","kids"],[4597315398,"b","Curved Slim Nameplate Bracelet","her"],[4597279397,"b","Engraved Leather ID Bracelet","him"],[4597291054,"b","Carbon Fiber Link ID Bracelet","him"],[4587760559,"b","Cuban Link Family Name Bracelet","him"],[4587592088,"b","Couples Watch-Link Bracelets","couple"],[4587556948,"b","Curved ID Chain Bracelet",""],[4587091784,"b","Mesh Photo Bracelet","couple"],
-[4607460026,"r","Oval Photo Signet Ring","memory"],[4596519039,"r","Initial Oval Signet Ring","her couple"],[4595975496,"r","Engraved Name Band Ring","couple"],[4595841954,"r","Chunky Signet Ring","him"],[4595808153,"r","Vintage Initial Signet Ring","him"],[4592513408,"r","Photo Signet Ring","memory"],[4586902885,"r","Black Cable Band Ring","him"],[4586483250,"r","Heart Initial Signet Ring","her couple"],[4586240757,"r","Square Initial Signet Ring","him"],[4597378006,"e","Name Stud Earrings","her"],
-[4643419760,"l","Leather Bucket Bag with Initials","her"],[4641743988,"l","Leather Passport Holder","him her"],[4641584691,"l","Long Zip Leather Wallet","her mom"],[4641173300,"l","Slim Leather Card Wallet","him"],[4641128838,"l","Leather Coin & Card Pouch","her"],[4641085128,"l","Leather Envelope Card Holder","her"],[4641069155,"l","Slim Name Card Holder","him"]
-].map((p,i)=>({id:p[0],c:p[1],t:p[2],g:p[3],img:"img/p"+i+".jpg",u:"https://www.etsy.com/listing/"+p[0]}));
 const G={couple:"For couples",her:"For her",him:"For him",mom:"For mom",kids:"For little ones",memory:"In memory"};
-const NEW=new Set([4643419760,4641743988,4641584691,4641173300,4641128838,4641085128,4641069155,4642552288]);
+fetch("products.json").then(r=>r.json()).then(D=>{
+const P=D.map(p=>({...p,u:"https://www.etsy.com/listing/"+p.id}));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=id=>document.getElementById(id);
 const by=id=>P.find(p=>p.id===id);
-const badge=p=>NEW.has(p.id)?'<span class="bd">New</span>':(p.g.includes("couple")?'<span class="bd v">♥ Valentine\'s</span>':'');
+const im=(id,f)=>(by(id)||P[f||0]).img;
+const badge=p=>p.new?'<span class="bd">New</span>':(p.g.includes("couple")?'<span class="bd v">♥ Valentine\'s</span>':'');
 const card=p=>`<a class="pc" href="${p.u}"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="496">${badge(p)}</div><h3>${esc(p.t)}</h3><p>${C[p.c]}</p><span class="go">Personalize →</span></a>`;
-const cats=[["couple",26,"Valentine's"],["n",13,"Necklaces"],["b",35,"Bracelets"],["r",51,"Rings"],["l",62,"Leather"],["e",59,"Earrings"]];
-$("circ").innerHTML=cats.map(([k,i,l])=>`<button data-${k.length>1?"tag":"go"}="${k}"><div class="bl"><img src="${P[i].img}" alt="" loading="lazy"></div><span>${l}</span></button>`).join("");
-$("best").innerHTML=[4588188809,4632452846,4596519039,4641085128,4597511955,4611412642,4641584691,4588160331].map(by).map(card).join("");
-const tile=(k,i)=>`<button data-tag="${k}"><img src="${P[i].img}" alt="" loading="lazy"><span>${G[k]}</span></button>`;
-$("gt").insertAdjacentHTML("beforeend",tile("couple",7)+tile("her",30)+`<div class="row2">${tile("him",53)+tile("mom",9)}</div>`);
+const cats=[["couple",4632452846,"Valentine's"],["n",4588188809,"Necklaces"],["b",4597358388,"Bracelets"],["r",4596519039,"Rings"],["l",4641584691,"Leather"],["e",4597378006,"Earrings"]].filter(([k])=>k.length>1||P.some(p=>p.c===k));
+$("circ").innerHTML=cats.map(([k,i,l])=>`<button data-${k.length>1?"tag":"go"}="${k}"><div class="bl"><img src="${im(i)}" alt="" loading="lazy"></div><span>${l}</span></button>`).join("");
+$("best").innerHTML=[4588188809,4632452846,4596519039,4641085128,4597511955,4611412642,4641584691,4588160331].map(by).filter(Boolean).map(card).join("");
+const tile=(k,i)=>`<button data-tag="${k}"><img src="${im(i)}" alt="" loading="lazy"><span>${G[k]}</span></button>`;
+$("gt").insertAdjacentHTML("beforeend",tile("couple",4596952327)+tile("her",4620424119)+`<div class="row2">${tile("him",4595841954)+tile("mom",4596916657)}</div>`);
 let cur="all",tag="",q="";
 const tabs=[["all","All"],["n","Necklaces"],["b","Bracelets"],["r","Rings"],["e","Earrings"],["l","Leather"]];
 $("tabs").innerHTML=tabs.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
@@ -343,6 +336,7 @@ $("hq").addEventListener("keydown",e=>{if(e.key==="Enter"){cur="all";tag="";draw
 $("yr").textContent=new Date().getFullYear();
 draw();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({Piece:p.t,Category:C[p.c],Link:p.u}))));
+}).catch(()=>{document.getElementById("grid").innerHTML="<p>Our collection is on <a href=\"https://www.etsy.com/shop/NameAuraStudio\">Etsy</a>.</p>"});
 }
 </script>
 </body>
