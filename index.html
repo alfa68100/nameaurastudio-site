@@ -36,6 +36,11 @@ h1 i,h2 i{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-sp
 .btn.w2{background:#fff;color:var(--wine)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:99;max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px rgba(43,26,34,.18);padding:18px 20px;font-size:14px;line-height:1.5}
+.ck p{margin:0 0 12px}.ck a{color:var(--wine)}.ck div{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{min-height:42px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--wine);background:#fff;color:var(--wine)}
+.ck button.ok{background:var(--rose);border-color:var(--rose);color:#fff}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -299,7 +304,8 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-t
     <div><h4>Shop</h4><a href="#shop" data-go="n">Necklaces</a><a href="#shop" data-go="b">Bracelets</a><a href="#shop" data-go="r">Rings & earrings</a><a href="#shop" data-go="l">Leather</a></div>
     <div><h4>Help</h4><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="https://www.etsy.com/shop/NameAuraStudio#policies">Shipping & returns</a><a href="https://www.etsy.com/shop/NameAuraStudio">Contact us</a></div>
     <div><h4>Find us</h4><a href="https://www.etsy.com/shop/NameAuraStudio">Etsy shop</a><a href="https://www.etsy.com/shop/NameAuraStudio#reviews">Reviews</a></div>
-    <div class="bt">© <span id="yr">2026</span> NameAuraStudio · This site uses no cookies or tracking. Orders and payments are handled securely by Etsy.</div>
+    <div class="bt">© <span id="yr">2026</span> NameAuraStudio · Orders and payments are handled securely by Etsy. <a href="#privacy">Privacy</a> · <button class="lnk" id="ckopen" type="button">Cookie settings</button></div>
+    <div class="bt" id="privacy"><b>Privacy:</b> We don't sell your data and we don't use cookies unless you allow them. If you click "Accept", we load the Pinterest Tag, which helps us measure which Pinterest ads bring visitors to our Etsy shop. It may set cookies and share your visit (pages viewed, clicks to Etsy) with Pinterest. If you click "Decline", nothing is loaded. You can change your choice any time under "Cookie settings". Pinterest's privacy policy: <a href="https://policy.pinterest.com/privacy-policy" rel="noopener">policy.pinterest.com</a>.</div>
   </div>
 </footer>
 
@@ -339,6 +345,25 @@ draw();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({Piece:p.t,Category:C[p.c],Link:p.u}))));
 }).catch(()=>{document.getElementById("grid").innerHTML="<p>Our collection is on <a href=\"https://www.etsy.com/shop/NameAuraStudio\">Etsy</a>.</p>"});
 }
+</script>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Cookie consent"><p>We'd like to use the Pinterest Tag to see which of our Pinterest ads are helpful. It sets cookies only if you accept. <a href="#privacy">Learn more</a></p><div><button class="ok" id="ckyes" type="button">Accept</button><button id="ckno" type="button">Decline</button></div></div>
+<script>
+(()=>{const TAG="2614300688776",K="na_consent";
+let on=false;
+const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const load=()=>{if(on)return;on=true;
+!function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+pintrk("load",TAG);pintrk("page");};
+const ck=document.getElementById("ck");
+const show=()=>{ck.hidden=false};
+document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
+document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)location.reload()};
+document.getElementById("ckopen").onclick=show;
+const c=get(); if(c==="yes")load(); else if(c!=="no")show();
+document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+})();
 </script>
 </body>
 </html>
