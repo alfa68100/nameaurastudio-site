@@ -1,0 +1,21 @@
+name: Video fotograflari
+on:
+  push:
+    branches: [video-kaynak]
+    paths: ["istek.json"]
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow && python3 indir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A foto
+          git diff --cached --quiet && exit 0
+          git commit -m "Fotograflar"
+          git push
