@@ -1,0 +1,72 @@
+{
+ "id": 4597511955,
+ "kes": [
+  0,
+  3.6,
+  7.8,
+  11.4
+ ],
+ "sahneler": [
+  {
+   "foto": "../../foto/4597511955/0.jpg",
+   "odak": [
+    785,
+    820
+   ],
+   "zoom": [
+    1.0,
+    1.18
+   ],
+   "yazi": [
+    "Your name,",
+    "with a butterfly."
+   ],
+   "an": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "foto": "../../foto/4597511955/4.jpg",
+   "odak": [
+    735,
+    835
+   ],
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "yazi": [
+    "Her birth month",
+    "picks the color."
+   ],
+   "an": [
+    0.05,
+    0.8
+   ]
+  },
+  {
+   "foto": "../../foto/4597511955/2.jpg",
+   "odak": [
+    730,
+    865
+   ],
+   "zoom": [
+    1.22,
+    1.0
+   ],
+   "yazi": [
+    "30 fonts.",
+    "Find the one."
+   ],
+   "an": [
+    0.0,
+    0.7
+   ]
+  }
+ ],
+ "son": [
+  "Gold or silver color.",
+  "Made to order for you."
+ ]
+}

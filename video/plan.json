@@ -2,11 +2,6 @@
  "not": "Siradan ilk 'hazir', yoksa 'sira' listesinin ilki yayinlanir. Yayinlanan 'yayinlanan' listesine tarihle eklenir.",
  "hazir": [
   {
-   "id": 4588188809,
-   "dosya": "hazir/4588188809.mp4",
-   "yazi": "This heart has a secret. A photo locket with room for the people you love, and up to 20 characters engraved. Who would you put in yours? Shop the link in bio: nameaurastudio.com #photolocket #heartlocket #personalizedjewelry #keepsakegift"
-  },
-  {
    "id": 4586483250,
    "dosya": "hazir/4586483250.mp4",
    "yazi": "Who do you think of first? A heart signet ring, engraved with one letter or a whole name. Shop the link in bio: nameaurastudio.com #signetring #initialring #personalizedring #giftforher"
@@ -15,10 +10,14 @@
    "id": 4588160331,
    "dosya": "hazir/4588160331.mp4",
    "yazi": "A love letter you can wear. The little envelope opens to your photo, and it comes with a velvet pouch. Shop the link in bio: nameaurastudio.com #envelopelocket #photonecklace #loveletter #keepsakejewelry"
+  },
+  {
+   "id": 4597511955,
+   "dosya": "hazir/4597511955.mp4",
+   "yazi": "Your name, with a butterfly for your birth month. Pick from 30 fonts, in gold or silver color. Which month is yours? Shop the link in bio: nameaurastudio.com #namenecklace #butterflynecklace #birthmonth #personalizedgift"
   }
  ],
  "sira": [
-  4597511955,
   4641128838,
   4597315398,
   4584854835,
@@ -83,5 +82,10 @@
   4642552288,
   4643419760
  ],
- "yayinlanan": []
+ "yayinlanan": [
+  {
+   "id": 4588188809,
+   "tarih": "2026-12-23"
+  }
+ ]
 }
