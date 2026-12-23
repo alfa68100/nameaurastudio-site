@@ -302,7 +302,7 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-t
   <div class="w">
     <div><div class="lg">NameAura<i>Studio</i></div><p style="margin:0;max-width:34ch">Personalized jewelry and leather gifts for life's most meaningful moments. Antwerp, Belgium.</p></div>
     <div><h4>Shop</h4><a href="#shop" data-go="n">Necklaces</a><a href="#shop" data-go="b">Bracelets</a><a href="#shop" data-go="r">Rings & earrings</a><a href="#shop" data-go="l">Leather</a></div>
-    <div><h4>Help</h4><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="https://www.etsy.com/shop/NameAuraStudio#policies">Shipping & returns</a><a href="https://www.etsy.com/shop/NameAuraStudio">Contact us</a></div>
+    <div><h4>Help</h4><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/shipping-returns/">Shipping & returns</a><a href="https://www.etsy.com/shop/NameAuraStudio">Contact us</a></div>
     <div><h4>Find us</h4><a href="https://www.etsy.com/shop/NameAuraStudio">Etsy shop</a><a href="https://www.etsy.com/shop/NameAuraStudio#reviews">Reviews</a></div>
     <div class="bt">© <span id="yr">2026</span> NameAuraStudio · Orders and payments are handled securely by Etsy. <a href="#privacy">Privacy</a> · <button class="lnk" id="ckopen" type="button">Cookie settings</button></div>
     <div class="bt" id="privacy"><b>Privacy:</b> We don't sell your data and we don't use cookies unless you allow them. If you click "Accept", we load the Pinterest Tag, which helps us measure which Pinterest ads bring visitors to our Etsy shop. It may set cookies and share your visit (pages viewed, clicks to Etsy) with Pinterest. If you click "Decline", nothing is loaded. You can change your choice any time under "Cookie settings". Pinterest's privacy policy: <a href="https://policy.pinterest.com/privacy-policy" rel="noopener">policy.pinterest.com</a>.</div>
@@ -320,7 +320,7 @@ const $=id=>document.getElementById(id);
 const by=id=>P.find(p=>p.id===id);
 const im=(id,f)=>(by(id)||P[f||0]).img;
 const badge=p=>p.new?'<span class="bd">New</span>':(p.g.includes("couple")?'<span class="bd v">♥ Valentine\'s</span>':'');
-const card=p=>`<a class="pc" href="${p.u}"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="496">${badge(p)}</div><h3>${esc(p.t)}</h3><p>${C[p.c]}</p><span class="go">Personalize →</span></a>`;
+const card=p=>`<a class="pc" href="/p/${p.id}/"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="496">${badge(p)}</div><h3>${esc(p.t)}</h3><p>${C[p.c]}</p><span class="go">Personalize →</span></a>`;
 const cats=[["couple",4632452846,"Valentine's"],["n",4588188809,"Necklaces"],["b",4597358388,"Bracelets"],["r",4596519039,"Rings"],["l",4641584691,"Leather"],["e",4597378006,"Earrings"]].filter(([k])=>k.length>1||P.some(p=>p.c===k));
 $("circ").innerHTML=cats.map(([k,i,l])=>`<button data-${k.length>1?"tag":"go"}="${k}"><div class="bl"><img src="${im(i)}" alt="" loading="lazy"></div><span>${l}</span></button>`).join("");
 $("best").innerHTML=[4588188809,4632452846,4596519039,4641085128,4597511955,4611412642,4641584691,4588160331].map(by).filter(Boolean).map(card).join("");
@@ -354,7 +354,7 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");};
+pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
