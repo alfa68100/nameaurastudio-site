@@ -184,7 +184,7 @@ document.getElementById("th").addEventListener("click",ev=>{{const b=ev.target.c
     rows.append({"id": i, "title": t, "description": text, "link": url, "image_link": img,
                  "additional_image_link": ",".join(f["url"] for f in F[1:6]), "price": f"{price} {x['birim']}",
                  "availability": "in stock" if stock else "out of stock", "condition": "new", "brand": "NameAuraStudio",
-                 "google_product_category": gcat, "product_type": f"Personalized Gifts > {cn}"})
+                 "google_product_category": gcat if p["c"] != "l" else gcat + (" > Handbags" if re.search(r"\bbag\b", p["t"], re.I) else " > Wallets & Money Clips"), "product_type": f"Personalized Gifts > {cn}"})
 
 page("shipping-returns", "Shipping, Returns & Contact | NameAuraStudio", "How NameAuraStudio orders are made, shipped and supported, and how to reach us.", """<main class="w"><nav class="bc"><a href="/">Home</a> / Shipping, returns & contact</nav><div class="txt">
 <h1>Shipping, returns & contact</h1>
