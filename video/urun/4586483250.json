@@ -1,0 +1,100 @@
+{
+ "id": 4586483250,
+ "kes": [
+  0,
+  2.4,
+  6.6,
+  9.0,
+  11.4
+ ],
+ "sahneler": [
+  {
+   "foto": "../../foto/4586483250/4.jpg",
+   "odak": [
+    920,
+    1150
+   ],
+   "zoom": [
+    1.0,
+    1.16
+   ],
+   "yazi": [
+    "Who do you",
+    "think of first?"
+   ],
+   "an": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "foto": "../../foto/4586483250/0.jpg",
+   "odak": [
+    930,
+    1290
+   ],
+   "zoom": [
+    1.05,
+    1.42
+   ],
+   "etiket": "Your engraving",
+   "yazilan": "R",
+   "sinir": 20,
+   "acik": 1,
+   "kazihiz": 1.1,
+   "kazima": [
+    [
+     812,
+     1220,
+     1050,
+     1425,
+     1
+    ]
+   ],
+   "esik": 42,
+   "firca": 5
+  },
+  {
+   "foto": "../../foto/4586483250/2.jpg",
+   "odak": [
+    940,
+    1200
+   ],
+   "zoom": [
+    1.75,
+    1.35
+   ],
+   "yazi": [
+    "One letter,",
+    "or a whole name."
+   ],
+   "an": [
+    0.0,
+    0.45
+   ]
+  },
+  {
+   "foto": "../../foto/4586483250/3.jpg",
+   "odak": [
+    1000,
+    1180
+   ],
+   "zoom": [
+    1.15,
+    1.5
+   ],
+   "yazi": [
+    "Small enough",
+    "for every day."
+   ],
+   "an": [
+    0.0,
+    0.3
+   ]
+  }
+ ],
+ "son": [
+  "A heart signet ring,",
+  "engraved just for you."
+ ]
+}

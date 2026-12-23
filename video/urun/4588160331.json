@@ -1,0 +1,92 @@
+{
+ "id": 4588160331,
+ "kes": [
+  0,
+  2.4,
+  5.4,
+  8.4,
+  11.4
+ ],
+ "sahneler": [
+  {
+   "foto": "../../foto/4588160331/4.jpg",
+   "odak": [
+    1060,
+    1430
+   ],
+   "zoom": [
+    1.0,
+    1.16
+   ],
+   "yazi": [
+    "A love letter",
+    "you can wear."
+   ],
+   "an": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "foto": "../../foto/4588160331/6.jpg",
+   "odak": [
+    960,
+    1440
+   ],
+   "zoom": [
+    1.05,
+    1.4
+   ],
+   "yazi": [
+    "Open the envelope,",
+    "and there you are."
+   ],
+   "an": [
+    0.05,
+    0.8
+   ]
+  },
+  {
+   "foto": "../../foto/4588160331/2.jpg",
+   "odak": [
+    840,
+    1290
+   ],
+   "zoom": [
+    1.45,
+    1.12
+   ],
+   "yazi": [
+    "Upload your photo.",
+    "We make it tiny."
+   ],
+   "an": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "foto": "../../foto/4588160331/0.jpg",
+   "odak": [
+    925,
+    1290
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "yazi": [
+    "Gold or silver color.",
+    "Which one is hers?"
+   ],
+   "an": [
+    0.0,
+    0.8
+   ]
+  }
+ ],
+ "son": [
+  "Velvet pouch included.",
+  "Made to order for you."
+ ]
+}
