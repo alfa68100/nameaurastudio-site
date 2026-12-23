@@ -66,7 +66,7 @@ def plain(text, n=900):
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;") + "…"
 
 imgid = lambda u: re.search(r"fullxfull\.(\d+)", u)[1]
-feedimg = lambda i, x: f"img/pin/{i}-{imgid(x['fotolar'][0]['url'])}.jpg"
+feedimg = lambda i, x: f"img/pin/{i}-{imgid(x['fotolar'][0]['url'])}-c.jpg"
 small = lambda u, s: u.replace("il_fullxfull", s)
 def days(x):
     a, b = x["islemGun"]
@@ -208,7 +208,7 @@ with open("pinterest-feed.csv", "w", newline="", encoding="utf-8") as f:
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
 
 if "--images" in sys.argv:
-    from PIL import Image, ImageFilter, ImageOps
+    from PIL import Image, ImageOps
     os.makedirs("img/pin", exist_ok=True); want = set()
     for p in P:
         x = E.get(p["id"])
@@ -217,8 +217,8 @@ if "--images" in sys.argv:
         if os.path.exists(out): continue
         req = urllib.request.Request(x["fotolar"][0]["url"], headers={"User-Agent": "Mozilla/5.0"})
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))).convert("RGB")
-        # whole photo stays visible; the rest of the 2:3 frame is a soft blur of the same photo
-        bg = ImageOps.fit(im, (250, 375)).filter(ImageFilter.GaussianBlur(14)).resize((1000, 1500), Image.BICUBIC)
+        # whole photo stays visible; the rest of the 2:3 frame is the brand cream
+        bg = Image.new("RGB", (1000, 1500), "#fbf0ea")
         fg = ImageOps.contain(im, (1000, 1500), Image.LANCZOS)
         bg.paste(fg, ((1000 - fg.width) // 2, (1500 - fg.height) // 2)); bg.save(out, quality=88)
     for f in os.listdir("img/pin"):
