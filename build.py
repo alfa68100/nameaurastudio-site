@@ -165,6 +165,7 @@ for p in P:
 <p class="price">€{price}</p>
 <p class="pn">{'Current Etsy sale price' if OFF else 'Etsy price'} for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="{etsy}">{"Personalize & order on Etsy" if stock else "See it on Etsy"}</a>
+<p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
 <li><b>{"In stock" if stock else "Out of stock"}</b>{" · made to order" if stock else ""}</li>
 {f"<li>Ready to ship in {d}</li>" if d else ""}
@@ -189,7 +190,7 @@ document.getElementById("th").addEventListener("click",ev=>{{const b=ev.target.c
 page("shipping-returns", "Shipping, Returns & Contact | NameAuraStudio", "How NameAuraStudio orders are made, shipped and supported, and how to reach us.", """<main class="w"><nav class="bc"><a href="/">Home</a> / Shipping, returns & contact</nav><div class="txt">
 <h1>Shipping, returns & contact</h1>
 <h2>Orders and payment</h2>
-<p>You choose your options and personalization on our <a href="https://www.etsy.com/shop/NameAuraStudio">Etsy shop</a> and pay through Etsy's secure checkout. NameAuraStudio is the seller of every piece shown on this website.</p>
+<p>You choose your options and personalization on our <a href="https://www.etsy.com/shop/NameAuraStudio">Etsy shop</a> and pay through Etsy's secure checkout. NameAuraStudio is the seller of every piece shown on this website: we set the prices, handle the orders and answer your questions. We are not an affiliate, we earn no commission and we don't list other sellers' products.</p>
 <h2>Production and shipping</h2>
 <ul><li>Every piece is made to order. The time we need before shipping is shown on each product page.</li>
 <li>Our production partners make your piece and ship it directly to you, usually from China.</li>
