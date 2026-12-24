@@ -29,12 +29,18 @@ def kazima_hazirla(s):
     s['kz']=[]
     for x0,y0,x1,y1,n in s['kazima']:
         x0,y0,x1,y1=[int(v*g) for v in (x0,y0,x1,y1)]; m[y0:y1,x0:x1]=(bh[y0:y1,x0:x1]>s.get('esik',22)).astype(np.uint8)*255; s['kz'].append((x0,y0,x1,y1,n))
+    if s.get('sari'):  # altin sarisi baski: maskeyi parlaklik yerine renkten al
+        lb=cv2.cvtColor(im,cv2.COLOR_RGB2LAB)[...,2]; m2=np.zeros_like(m)
+        for x0,y0,x1,y1,n in s['kz']: m2[y0:y1,x0:x1]=(lb[y0:y1,x0:x1]>s['sari']).astype(np.uint8)*255
+        m=cv2.dilate(m2,np.ones((5,5),np.uint8))
     m=cv2.dilate(m,np.ones((9,9),np.uint8))
     if 'disla' in s: cv2.fillPoly(m,[(np.array(s['disla'])*g).astype(np.int32)],0)
     X0=min(k[0] for k in s['kz'])-60;Y0=min(k[1] for k in s['kz'])-60;X1=max(k[2] for k in s['kz'])+60;Y1=max(k[3] for k in s['kz'])+60
     c=im[Y0:Y1,X0:X1]; mc=m[Y0:Y1,X0:X1]; q=4
     kc=cv2.inpaint(cv2.resize(c,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA),(cv2.resize(mc,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA)>8).astype(np.uint8),6,cv2.INPAINT_TELEA)
     kc=cv2.resize(cv2.GaussianBlur(kc,(0,0),2),(c.shape[1],c.shape[0]),interpolation=cv2.INTER_CUBIC)
+    if 'klon' in s:  # deri gibi dokulu yuzey: yandaki temiz bolgeden doku al [dx,dy] (orijinal piksel)
+        dx,dy=[int(v*g) for v in s['klon']]; o=im[Y0+dy:Y1+dy,X0+dx:X1+dx].astype(np.float32); kc=np.clip(kc.astype(np.float32)+o-cv2.GaussianBlur(o,(0,0),14*g),0,255)
     if s.get('firca'):  # fircali metal dokusu
         r=np.random.default_rng(3); h,w=kc.shape[:2]; f=cv2.resize(r.normal(0,1,(h//26+2,w)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC); f=cv2.GaussianBlur(f,(3,1),.7); f*=s['firca']/f.std()
         kc=np.clip(kc.astype(np.float32)+f[...,None]*np.float32([1,1,.8]),0,255)

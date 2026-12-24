@@ -1,0 +1,129 @@
+{
+ "id": 4641128838,
+ "kes": [
+  0,
+  2.4,
+  6.6,
+  9.0,
+  11.4
+ ],
+ "sahneler": [
+  {
+   "foto": "../../foto/4641128838/0.jpg",
+   "odak": [
+    640,
+    1160
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "yazi": [
+    "Coins, cards,",
+    "and your initials."
+   ],
+   "an": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "foto": "../../foto/4641128838/0.jpg",
+   "odak": [
+    1275,
+    1440
+   ],
+   "zoom": [
+    1.0,
+    1.22
+   ],
+   "etiket": "Your text",
+   "yazilan": "SARA",
+   "sinir": 5,
+   "acik": 1,
+   "kazihiz": 0.3,
+   "kazima": [
+    [
+     1305,
+     1455,
+     1535,
+     1630,
+     4
+    ]
+   ],
+   "esik": 45,
+   "klon": [
+    170,
+    -190
+   ],
+   "sari": 126,
+   "disla": [
+    [
+     1420,
+     1640
+    ],
+    [
+     1450,
+     1590
+    ],
+    [
+     1545,
+     1535
+    ],
+    [
+     1545,
+     1640
+    ]
+   ]
+  },
+  {
+   "foto": "../../foto/4641128838/2.jpg",
+   "odak": [
+    618,
+    640
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "yazi": [
+    "Slips into your",
+    "bag or pocket."
+   ],
+   "an": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "foto": "../../foto/4641128838/1.jpg",
+   "odak": [
+    592,
+    430
+   ],
+   "zoom": [
+    1.08,
+    1.0
+   ],
+   "yazi": [
+    "15 leather colors.",
+    "Which one is you?"
+   ],
+   "an": [
+    0.0,
+    0.45
+   ],
+   "kutu": [
+    0,
+    330,
+    1000,
+    1000
+   ],
+   "merkez": 0.62
+  }
+ ],
+ "son": [
+  "Genuine cowhide leather,",
+  "stamped with your initials."
+ ]
+}
