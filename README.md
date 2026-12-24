@@ -10,6 +10,6 @@ Showcase website for the NameAuraStudio Etsy shop (personalized jewelry and leat
 - `data/sale.json` – current shop-wide Etsy sale (percent, start, end); site and feed show the price after this sale
 - `build.py` – builds `p/<listing id>/`, `shipping-returns/`, `sitemap.xml`, `pinterest-feed.csv` and `img/pin/` (never edit those by hand)
 
-To refresh: `python3 build.py <son.json>`, commit, push. The GitHub Action then makes the feed images. Pinterest reads https://nameaurastudio.com/pinterest-feed.csv daily; prices must be refreshed at least weekly.
+To refresh: `python3 sync.py <son.json>` (compares with Etsy, updates products.json, runs build.py), commit, push. No browser needed. The GitHub Action then makes the feed images. Pinterest reads https://nameaurastudio.com/pinterest-feed.csv daily; prices must be refreshed at least weekly.
 
 Hosted on GitHub Pages with the custom domain in `CNAME`. Product data is kept in sync with the Etsy shop weekly.

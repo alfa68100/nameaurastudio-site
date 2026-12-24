@@ -222,6 +222,13 @@ if "--images" in sys.argv:
         bg = Image.new("RGB", (1000, 1500), "#fbf0ea")
         fg = ImageOps.contain(im, (1000, 1500), Image.LANCZOS)
         bg.paste(fg, ((1000 - fg.width) // 2, (1500 - fg.height) // 2)); bg.save(out, quality=88)
+    # square card photo for listings added by sync.py
+    for p in P:
+        x = E.get(p["id"])
+        if not x or not x["fotolar"] or os.path.exists(p["img"]): continue
+        req = urllib.request.Request(small(x["fotolar"][0]["url"], "il_1588xN"), headers={"User-Agent": "Mozilla/5.0"})
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))).convert("RGB")
+        ImageOps.fit(im, (496, 496), Image.LANCZOS).save(p["img"], quality=86)
     for f in os.listdir("img/pin"):
         if f not in want: os.remove("img/pin/" + f)
 print(len(rows), "products; sale", OFF, "%;", len(set(E) - {p["id"] for p in P}), "Etsy listings missing from products.json;", *warn)
