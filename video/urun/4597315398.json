@@ -1,0 +1,11 @@
+{
+ "id": 4597315398,
+ "kes": [0, 2.4, 6.6, 9.0, 11.4],
+ "sahneler": [
+  {"foto": "../../foto/4597315398/1.jpg", "odak": [650, 590], "zoom": [1.0, 1.18], "yazi": ["Some words belong", "on her wrist."], "an": [0.0, 0.35]},
+  {"foto": "../../foto/4597315398/0.jpg", "odak": [627, 975], "zoom": [1.26, 1.38], "etiket": "Your engraving", "yazilan": "Forever & Always", "sinir": 25, "kazima": [[408, 940, 590, 996, 7], [598, 950, 650, 998, 3], [654, 946, 848, 1012, 6]], "esik": 45},
+  {"foto": "../../foto/4597315398/2.jpg", "odak": [650, 630], "zoom": [1.45, 1.15], "yazi": ["25 characters.", "Make them count."], "an": [0.0, 0.45]},
+  {"foto": "../../foto/4597315398/4.jpg", "odak": [660, 660], "zoom": [1.0, 1.15], "yazi": ["Gold or silver color.", "Your words come next."], "an": [0.0, 0.35]}
+ ],
+ "son": ["12 fonts, optional symbols.", "Made to order for you."]
+}
