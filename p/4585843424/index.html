@@ -162,10 +162,10 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-t
     <div><h4>Help</h4><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/shipping-returns/">Shipping & returns</a><a href="https://www.etsy.com/shop/NameAuraStudio">Contact us</a></div>
     <div><h4>Find us</h4><a href="https://www.etsy.com/shop/NameAuraStudio">Etsy shop</a><a href="https://www.etsy.com/shop/NameAuraStudio#reviews">Reviews</a></div>
     <div class="bt">© <span >2026</span> NameAuraStudio · Every product here is sold by NameAuraStudio through our own Etsy shop, with secure Etsy checkout. <a href="#privacy">Privacy</a> · <button class="lnk" id="ckopen" type="button">Cookie settings</button></div>
-    <div class="bt" id="privacy"><b>Privacy:</b> We don't sell your data and we don't use cookies unless you allow them. If you click "Accept", we load the Pinterest Tag, which helps us measure which Pinterest ads bring visitors to our Etsy shop. It may set cookies and share your visit (pages viewed, clicks to Etsy) with Pinterest. If you click "Decline", nothing is loaded. You can change your choice any time under "Cookie settings". Pinterest's privacy policy: <a href="https://policy.pinterest.com/privacy-policy" rel="noopener">policy.pinterest.com</a>.</div>
+    <div class="bt" id="privacy"><b>Privacy:</b> We don't sell your data and we don't use cookies unless you allow them. If you click "Accept", we load the Pinterest Tag, which helps us measure which Pinterest ads bring visitors to our Etsy shop. It may set cookies and share your visit (pages and products viewed, clicks to Etsy) with Pinterest, together with a random visitor number we keep in your browser for up to one year so repeat visits can be recognized. That number does not contain your name or email. If you click "Decline", nothing is loaded and the number is erased. You can change your choice any time under "Cookie settings". Pinterest's privacy policy: <a href="https://policy.pinterest.com/privacy-policy" rel="noopener">policy.pinterest.com</a>.</div>
   </div>
 </footer>
-<div class="ck" id="ck" hidden role="dialog" aria-label="Cookie consent"><p>We'd like to use the Pinterest Tag to see which of our Pinterest ads are helpful. It sets cookies only if you accept. <a href="#privacy">Learn more</a></p><div><button class="ok" id="ckyes" type="button">Accept</button><button id="ckno" type="button">Decline</button></div></div>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Cookie consent"><p>We'd like to use the Pinterest Tag to see which of our Pinterest ads are helpful. It sets cookies and a random visitor number only if you accept. <a href="#privacy">Learn more</a></p><div><button class="ok" id="ckyes" type="button">Accept</button><button id="ckno" type="button">Decline</button></div></div>
 <script>
 (()=>{const TAG="2614300688776",K="na_consent";
 let on=false;
@@ -173,7 +173,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+const v=vid();v?pintrk("load",TAG,{external_id:v}):pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Random visitor number for the Pinterest Tag: made only after consent, holds nothing personal, renewed after a year, erased on Decline. */
+const V="na_vid";
+const vid=()=>{try{const o=(localStorage.getItem(V)||"").split("|"),now=Date.now();if(/^[0-9a-f]{64}$/.test(o[0])&&now-o[1]<31536e6)return o[0];
+const n=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem(V,n+"|"+now);return localStorage.getItem(V)?n:null}catch(e){return null}};
 /* Product facts come from the page's own schema.org block, never from the visitor. */
 const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
 try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
@@ -181,7 +185,7 @@ o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
-document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)location.reload()};
+document.getElementById("ckno").onclick=()=>{set("no");try{localStorage.removeItem(V)}catch(e){}ck.hidden=true;if(on)location.reload()};
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
