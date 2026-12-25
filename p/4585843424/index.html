@@ -184,10 +184,10 @@ try{for(const x of document.querySelectorAll('script[type="application/ld+json"]
 o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
-document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
+document.getElementById("ckyes").onclick=()=>{set("yes2");ck.hidden=true;load()};
 document.getElementById("ckno").onclick=()=>{set("no");try{localStorage.removeItem(V)}catch(e){}ck.hidden=true;if(on)location.reload()};
 document.getElementById("ckopen").onclick=show;
-const c=get(); if(c==="yes")load(); else if(c!=="no")show();
+const c=get(); if(c==="yes2")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
 const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
