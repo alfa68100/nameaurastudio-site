@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="28.69">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Chunky Signet Ring for Men, Custom Engraved Stainless Steel Stamp Band, Monogram Initial Gift", "sku": "4595841954", "description": "Make a bold statement with this personalized signet ring for men, engraved with your own text, monogram initials, or a symbol from the catalog. Its chunky square face and clean, polished surface turn a few letters into a signature piece you can wear every day. Chunky 18 mm square face with a clean, polished look. Three color options: Silver, IP Gold plated (Gold color), and IP Black plated (Black color). Engrave your own text, monogram initials, or an optional catalog symbol. Choose from 19 engraving fonts and two engraving colors. Chunky band for a casual, everyday look", "image": ["https://i.etsystatic.com/68188082/r/il/adcb66/8728808937/il_fullxfull.8728808937_cdbx.jpg", "https://i.etsystatic.com/68188082/r/il/e05050/8728809031/il_fullxfull.8728809031_8e4v.jpg", "https://i.etsystatic.com/68188082/r/il/898b02/8680990102/il_fullxfull.8680990102_j4jy.jpg", "https://i.etsystatic.com/68188082/r/il/5c8863/8728871157/il_fullxfull.8728871157_2p2e.jpg", "https://i.etsystatic.com/68188082/r/il/c2a0dc/8825798667/il_fullxfull.8825798667_21xl.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4595841954/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Chunky Signet Ring for Men, Custom Engraved Stainless Steel Stamp Band, Monogram Initial Gift", "sku": "4595841954", "description": "Make a bold statement with this personalized signet ring for men, engraved with your own text, monogram initials, or a symbol from the catalog. Its chunky square face and clean, polished surface turn a few letters into a signature piece you can wear every day. Chunky 18 mm square face with a clean, polished look. Three color options: Silver, IP Gold plated (Gold color), and IP Black plated (Black color). Engrave your own text, monogram initials, or an optional catalog symbol. Choose from 19 engraving fonts and two engraving colors. Chunky band for a casual, everyday look", "image": ["https://i.etsystatic.com/68188082/r/il/adcb66/8728808937/il_fullxfull.8728808937_cdbx.jpg", "https://i.etsystatic.com/68188082/r/il/e05050/8728809031/il_fullxfull.8728809031_8e4v.jpg", "https://i.etsystatic.com/68188082/r/il/898b02/8680990102/il_fullxfull.8680990102_j4jy.jpg", "https://i.etsystatic.com/68188082/r/il/5c8863/8728871157/il_fullxfull.8728871157_2p2e.jpg", "https://i.etsystatic.com/68188082/r/il/c2a0dc/8825798667/il_fullxfull.8825798667_21xl.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Rings", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4595841954/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -177,7 +181,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

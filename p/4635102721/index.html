@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="33.59">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pearl Baby Bracelet, Custom Engraved Name Bar, Beaded Kids ID for Girls", "sku": "4635102721", "description": "Celebrate childhood milestones with this custom bracelet featuring an engraved gold-tone identification bar and lustrous beads designed for babies and children. Every milestone in a little one's life deserves to be cherished. This delicate identification bracelet pairs classic beaded strands with a sleek stainless steel plate customized with your child's name, birth date, or a sweet symbol. Smooth 29 mm curved stainless steel identification bar customized with laser engraving. Uniform 6 mm beads flanked by sparkling rhinestone accent spacers. Choose between classic white faux pearls or gentle pink beads. Precision engraving available in clean silver tone or high-contrast black lettering", "image": ["https://i.etsystatic.com/68188082/r/il/577d48/9050601841/il_fullxfull.9050601841_gwhm.jpg", "https://i.etsystatic.com/68188082/r/il/2d2215/9002780408/il_fullxfull.9002780408_hg7t.jpg", "https://i.etsystatic.com/68188082/r/il/b5079d/9002780488/il_fullxfull.9002780488_aipn.jpg", "https://i.etsystatic.com/68188082/r/il/4104a7/9002780618/il_fullxfull.9002780618_j52v.jpg", "https://i.etsystatic.com/68188082/r/il/3338e1/9050601961/il_fullxfull.9050601961_k6ky.jpg", "https://i.etsystatic.com/68188082/r/il/32d8a0/9050602033/il_fullxfull.9050602033_1s9v.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4635102721/", "price": "33.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pearl Baby Bracelet, Custom Engraved Name Bar, Beaded Kids ID for Girls", "sku": "4635102721", "description": "Celebrate childhood milestones with this custom bracelet featuring an engraved gold-tone identification bar and lustrous beads designed for babies and children. Every milestone in a little one's life deserves to be cherished. This delicate identification bracelet pairs classic beaded strands with a sleek stainless steel plate customized with your child's name, birth date, or a sweet symbol. Smooth 29 mm curved stainless steel identification bar customized with laser engraving. Uniform 6 mm beads flanked by sparkling rhinestone accent spacers. Choose between classic white faux pearls or gentle pink beads. Precision engraving available in clean silver tone or high-contrast black lettering", "image": ["https://i.etsystatic.com/68188082/r/il/577d48/9050601841/il_fullxfull.9050601841_gwhm.jpg", "https://i.etsystatic.com/68188082/r/il/2d2215/9002780408/il_fullxfull.9002780408_hg7t.jpg", "https://i.etsystatic.com/68188082/r/il/b5079d/9002780488/il_fullxfull.9002780488_aipn.jpg", "https://i.etsystatic.com/68188082/r/il/4104a7/9002780618/il_fullxfull.9002780618_j52v.jpg", "https://i.etsystatic.com/68188082/r/il/3338e1/9050601961/il_fullxfull.9050601961_k6ky.jpg", "https://i.etsystatic.com/68188082/r/il/32d8a0/9050602033/il_fullxfull.9050602033_1s9v.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Bracelets", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4635102721/", "price": "33.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -186,7 +190,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

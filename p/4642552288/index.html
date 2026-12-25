@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="28.69">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Custom Name Bracelet, Engraved Elastic ID Bar Band for Men Women, Stretch Wristband Gift", "sku": "4642552288", "description": "Keep a meaningful word, date, or name close at hand with this custom name bracelet, crafted with a smooth stainless steel id plate on a comfortable stretch strap. Smooth stainless steel curved plate designed to rest flush against your wrist. Soft woven elastic strap that stretches gently for an effortless fit. Precision laser engraving featuring your custom name, initials, coordinates, or inspirational phrase. Adjustable slide buckle that accommodates wrist sizes from 11 cm to 21 cm. Available in an array of strap colors and finishes including silver, black, and rose gold tone plates. Versatile unisex styling suitable for daily routines, workouts, or casual outings", "image": ["https://i.etsystatic.com/68188082/r/il/0c12d6/9104825571/il_fullxfull.9104825571_hag1.jpg", "https://i.etsystatic.com/68188082/r/il/dc8cae/9057013560/il_fullxfull.9057013560_b1b7.jpg", "https://i.etsystatic.com/68188082/r/il/9705f2/9104825839/il_fullxfull.9104825839_1vu7.jpg", "https://i.etsystatic.com/68188082/r/il/6d8b2d/9057013774/il_fullxfull.9057013774_9642.jpg", "https://i.etsystatic.com/68188082/r/il/be553f/9104826063/il_fullxfull.9104826063_q2qo.jpg", "https://i.etsystatic.com/68188082/r/il/786f48/9057013996/il_fullxfull.9057013996_eqop.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4642552288/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Custom Name Bracelet, Engraved Elastic ID Bar Band for Men Women, Stretch Wristband Gift", "sku": "4642552288", "description": "Keep a meaningful word, date, or name close at hand with this custom name bracelet, crafted with a smooth stainless steel id plate on a comfortable stretch strap. Smooth stainless steel curved plate designed to rest flush against your wrist. Soft woven elastic strap that stretches gently for an effortless fit. Precision laser engraving featuring your custom name, initials, coordinates, or inspirational phrase. Adjustable slide buckle that accommodates wrist sizes from 11 cm to 21 cm. Available in an array of strap colors and finishes including silver, black, and rose gold tone plates. Versatile unisex styling suitable for daily routines, workouts, or casual outings", "image": ["https://i.etsystatic.com/68188082/r/il/0c12d6/9104825571/il_fullxfull.9104825571_hag1.jpg", "https://i.etsystatic.com/68188082/r/il/dc8cae/9057013560/il_fullxfull.9057013560_b1b7.jpg", "https://i.etsystatic.com/68188082/r/il/9705f2/9104825839/il_fullxfull.9104825839_1vu7.jpg", "https://i.etsystatic.com/68188082/r/il/6d8b2d/9057013774/il_fullxfull.9057013774_9642.jpg", "https://i.etsystatic.com/68188082/r/il/be553f/9104826063/il_fullxfull.9104826063_q2qo.jpg", "https://i.etsystatic.com/68188082/r/il/786f48/9057013996/il_fullxfull.9057013996_eqop.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Bracelets", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4642552288/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,7 +177,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -185,7 +189,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

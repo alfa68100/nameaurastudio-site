@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="55.29">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Personalized Passport Holder, Genuine Leather Travel Wallet with Initials, Honeymoon Gift", "sku": "4641743988", "description": "Keep your passport, cards and cash together in one personalized leather travel wallet, hot-stamped with your initials in gold or silver. Crafted from genuine cow leather with a pebbled texture, this compact passport holder has a passport pocket, card slots and an interior zippered pocket. The front tab with a metal snap keeps everything closed, and it slips easily into a pocket or day bag. Made from genuine cow leather with a polyester lining. Holds a standard passport plus everyday cards and folded cash. Interior zippered pocket for coins and small travel items. Hot-stamped initials in your choice of gold or silver foil", "image": ["https://i.etsystatic.com/68188082/r/il/09babf/9098979249/il_fullxfull.9098979249_4cpp.jpg", "https://i.etsystatic.com/68188082/r/il/d5bf55/9051165072/il_fullxfull.9051165072_n8qh.jpg", "https://i.etsystatic.com/68188082/r/il/4e17bc/9098979253/il_fullxfull.9098979253_dip2.jpg", "https://i.etsystatic.com/68188082/r/il/44504f/9098979259/il_fullxfull.9098979259_af32.jpg", "https://i.etsystatic.com/68188082/r/il/392010/9051165992/il_fullxfull.9051165992_bgwc.jpg", "https://i.etsystatic.com/68188082/r/il/829d23/9051165998/il_fullxfull.9051165998_cj9u.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4641743988/", "price": "55.29", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Personalized Passport Holder, Genuine Leather Travel Wallet with Initials, Honeymoon Gift", "sku": "4641743988", "description": "Keep your passport, cards and cash together in one personalized leather travel wallet, hot-stamped with your initials in gold or silver. Crafted from genuine cow leather with a pebbled texture, this compact passport holder has a passport pocket, card slots and an interior zippered pocket. The front tab with a metal snap keeps everything closed, and it slips easily into a pocket or day bag. Made from genuine cow leather with a polyester lining. Holds a standard passport plus everyday cards and folded cash. Interior zippered pocket for coins and small travel items. Hot-stamped initials in your choice of gold or silver foil", "image": ["https://i.etsystatic.com/68188082/r/il/09babf/9098979249/il_fullxfull.9098979249_4cpp.jpg", "https://i.etsystatic.com/68188082/r/il/d5bf55/9051165072/il_fullxfull.9051165072_n8qh.jpg", "https://i.etsystatic.com/68188082/r/il/4e17bc/9098979253/il_fullxfull.9098979253_dip2.jpg", "https://i.etsystatic.com/68188082/r/il/44504f/9098979259/il_fullxfull.9098979259_af32.jpg", "https://i.etsystatic.com/68188082/r/il/392010/9051165992/il_fullxfull.9051165992_bgwc.jpg", "https://i.etsystatic.com/68188082/r/il/829d23/9051165998/il_fullxfull.9051165998_cj9u.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Leather", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4641743988/", "price": "55.29", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,7 +176,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -184,7 +188,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

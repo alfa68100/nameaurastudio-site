@@ -145,7 +145,7 @@ for p in P:
     stock, price, img = x["adet"] and x["adet"] > 0, f"{now_price(x):.2f}", f"{SITE}/{feedimg(i, x)}"
     text = plain(x["description"]); F = x["fotolar"]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": t, "sku": str(i), "description": text, "image": [f["url"] for f in F[:6]],
-          "brand": {"@type": "Brand", "name": "NameAuraStudio"},
+          "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": cn,
           "offers": {"@type": "Offer", "url": url, "price": price, "priceCurrency": x["birim"], "itemCondition": "https://schema.org/NewCondition",
                      "availability": "https://schema.org/" + ("InStock" if stock else "OutOfStock")}}
     extra = (f'<meta property="product:price:amount" content="{price}">\n<meta property="product:price:currency" content="{x["birim"]}">\n'

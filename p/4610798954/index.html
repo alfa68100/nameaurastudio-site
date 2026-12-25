@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="26.59">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Floral Photo Locket Necklace for Women, Custom Round Picture Pendant, Memorial Keepsake Gift", "sku": "4610798954", "description": "Keep your most cherished memory close to your heart with this custom photo locket necklace, holding your special picture inside an etched floral medallion. Round opening locket designed to hold your custom printed picture inside. Delicate floral swirl pattern etched across the front exterior. Made from stainless steel with available gold tone or silver tone finish", "image": ["https://i.etsystatic.com/68188082/r/il/cff166/8852753363/il_fullxfull.8852753363_di0j.jpg", "https://i.etsystatic.com/68188082/r/il/045600/8852753457/il_fullxfull.8852753457_85ka.jpg", "https://i.etsystatic.com/68188082/r/il/f57d8f/8804936536/il_fullxfull.8804936536_rasi.jpg", "https://i.etsystatic.com/68188082/r/il/5c3cd6/8852753675/il_fullxfull.8852753675_ub4u.jpg", "https://i.etsystatic.com/68188082/r/il/a3b6ce/8852753767/il_fullxfull.8852753767_e3k0.jpg", "https://i.etsystatic.com/68188082/r/il/0ed06f/8852753847/il_fullxfull.8852753847_9fy3.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4610798954/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Floral Photo Locket Necklace for Women, Custom Round Picture Pendant, Memorial Keepsake Gift", "sku": "4610798954", "description": "Keep your most cherished memory close to your heart with this custom photo locket necklace, holding your special picture inside an etched floral medallion. Round opening locket designed to hold your custom printed picture inside. Delicate floral swirl pattern etched across the front exterior. Made from stainless steel with available gold tone or silver tone finish", "image": ["https://i.etsystatic.com/68188082/r/il/cff166/8852753363/il_fullxfull.8852753363_di0j.jpg", "https://i.etsystatic.com/68188082/r/il/045600/8852753457/il_fullxfull.8852753457_85ka.jpg", "https://i.etsystatic.com/68188082/r/il/f57d8f/8804936536/il_fullxfull.8804936536_rasi.jpg", "https://i.etsystatic.com/68188082/r/il/5c3cd6/8852753675/il_fullxfull.8852753675_ub4u.jpg", "https://i.etsystatic.com/68188082/r/il/a3b6ce/8852753767/il_fullxfull.8852753767_e3k0.jpg", "https://i.etsystatic.com/68188082/r/il/0ed06f/8852753847/il_fullxfull.8852753847_9fy3.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Necklaces", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4610798954/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -177,7 +181,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

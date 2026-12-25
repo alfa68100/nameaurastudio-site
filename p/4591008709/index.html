@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="29.39">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Photo Medallion Necklace, Custom CZ Round Picture Pendant with Engraving for Men and Women", "sku": "4591008709", "description": "Keep your favorite moment close to your heart with this custom photo necklace, featuring a sparkling cubic zirconia border and a personalized engraved message on the reverse side. Showcases your favorite personal picture in a round coin medallion. Accented with a full circle of faceted cubic zirconia stones. Personalized text engraving on the back side. Available in polished silver tone or warm gold tone finish. Suitable everyday keepsake for both men and women", "image": ["https://i.etsystatic.com/68188082/r/il/c48bd0/8690521013/il_fullxfull.8690521013_ey7g.jpg", "https://i.etsystatic.com/68188082/r/il/dec2b6/8642699878/il_fullxfull.8642699878_r54y.jpg", "https://i.etsystatic.com/68188082/r/il/57edbf/8690520641/il_fullxfull.8690520641_taej.jpg", "https://i.etsystatic.com/68188082/r/il/78b7b7/8690520739/il_fullxfull.8690520739_79f8.jpg", "https://i.etsystatic.com/68188082/r/il/a4458b/8690520851/il_fullxfull.8690520851_8p09.jpg", "https://i.etsystatic.com/68188082/r/il/39eaf4/8690521099/il_fullxfull.8690521099_1l0c.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4591008709/", "price": "29.39", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Photo Medallion Necklace, Custom CZ Round Picture Pendant with Engraving for Men and Women", "sku": "4591008709", "description": "Keep your favorite moment close to your heart with this custom photo necklace, featuring a sparkling cubic zirconia border and a personalized engraved message on the reverse side. Showcases your favorite personal picture in a round coin medallion. Accented with a full circle of faceted cubic zirconia stones. Personalized text engraving on the back side. Available in polished silver tone or warm gold tone finish. Suitable everyday keepsake for both men and women", "image": ["https://i.etsystatic.com/68188082/r/il/c48bd0/8690521013/il_fullxfull.8690521013_ey7g.jpg", "https://i.etsystatic.com/68188082/r/il/dec2b6/8642699878/il_fullxfull.8642699878_r54y.jpg", "https://i.etsystatic.com/68188082/r/il/57edbf/8690520641/il_fullxfull.8690520641_taej.jpg", "https://i.etsystatic.com/68188082/r/il/78b7b7/8690520739/il_fullxfull.8690520739_79f8.jpg", "https://i.etsystatic.com/68188082/r/il/a4458b/8690520851/il_fullxfull.8690520851_8p09.jpg", "https://i.etsystatic.com/68188082/r/il/39eaf4/8690521099/il_fullxfull.8690521099_1l0c.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Necklaces", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4591008709/", "price": "29.39", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -174,7 +178,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

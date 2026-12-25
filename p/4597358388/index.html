@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="28.69">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Engraved Heart Bracelet for Women, Custom Name Bar Cuban Chain Jewelry | Wedding Gift for Her", "sku": "4597358388", "description": "This engraved heart bracelet combines a sleek customizable ID bar with a sweet dangling heart charm, creating a thoughtful everyday keepsake for someone special. Crafted with a 5 mm link chain and an adjustable extender, this piece offers a clean, modern look paired with sentiment. Whether personalized with a meaningful name, special date, or worn clean as a blank bar, it makes a graceful statement on any wrist. Dainty polished heart charm hangs beside a smooth ID plate. Fully adjustable fit with built-in extender. Secure lobster claw clasp closure. Available in blank or custom engraved bar options", "image": ["https://i.etsystatic.com/68188082/r/il/173a1a/9086207142/il_fullxfull.9086207142_nwcd.jpg", "https://i.etsystatic.com/68188082/r/il/fc7a5c/8741423955/il_fullxfull.8741423955_9tta.jpg", "https://i.etsystatic.com/68188082/r/il/627955/8693608726/il_fullxfull.8693608726_tgj6.jpg", "https://i.etsystatic.com/68188082/r/il/bf9947/8693608502/il_fullxfull.8693608502_tmny.jpg", "https://i.etsystatic.com/68188082/r/il/aebc97/8693608906/il_fullxfull.8693608906_oem7.jpg", "https://i.etsystatic.com/68188082/r/il/8cfa88/8693608592/il_fullxfull.8693608592_ozkh.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4597358388/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Engraved Heart Bracelet for Women, Custom Name Bar Cuban Chain Jewelry | Wedding Gift for Her", "sku": "4597358388", "description": "This engraved heart bracelet combines a sleek customizable ID bar with a sweet dangling heart charm, creating a thoughtful everyday keepsake for someone special. Crafted with a 5 mm link chain and an adjustable extender, this piece offers a clean, modern look paired with sentiment. Whether personalized with a meaningful name, special date, or worn clean as a blank bar, it makes a graceful statement on any wrist. Dainty polished heart charm hangs beside a smooth ID plate. Fully adjustable fit with built-in extender. Secure lobster claw clasp closure. Available in blank or custom engraved bar options", "image": ["https://i.etsystatic.com/68188082/r/il/173a1a/9086207142/il_fullxfull.9086207142_nwcd.jpg", "https://i.etsystatic.com/68188082/r/il/fc7a5c/8741423955/il_fullxfull.8741423955_9tta.jpg", "https://i.etsystatic.com/68188082/r/il/627955/8693608726/il_fullxfull.8693608726_tgj6.jpg", "https://i.etsystatic.com/68188082/r/il/bf9947/8693608502/il_fullxfull.8693608502_tmny.jpg", "https://i.etsystatic.com/68188082/r/il/aebc97/8693608906/il_fullxfull.8693608906_oem7.jpg", "https://i.etsystatic.com/68188082/r/il/8cfa88/8693608592/il_fullxfull.8693608592_ozkh.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Bracelets", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4597358388/", "price": "28.69", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -174,7 +178,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

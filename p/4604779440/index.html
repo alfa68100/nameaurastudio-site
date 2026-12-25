@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="26.59">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Cross Name Necklace, Personalized Pendant for Women and Men, Custom Faith Jewelry, Birthday Gift", "sku": "4604779440", "description": "Carry your devotion and individuality wherever you go with an elegant cross name necklace designed to celebrate your unique journey. This meaningful piece brings personal identity and spiritual symbolism together in a graceful, everyday statement. Custom personalized name centerpiece. Flanked by delicate accent crosses. Elegant layered look or standalone. Thoughtful customized birthday gift idea. Available in polished metallic finishes", "image": ["https://i.etsystatic.com/68188082/r/il/0c0ec6/8755867882/il_fullxfull.8755867882_ogw0.jpg", "https://i.etsystatic.com/68188082/r/il/0c04ea/8755867824/il_fullxfull.8755867824_qdcs.jpg", "https://i.etsystatic.com/68188082/r/il/c7a200/8803677797/il_fullxfull.8803677797_n6zf.jpg", "https://i.etsystatic.com/68188082/r/il/5acd6f/8803678037/il_fullxfull.8803678037_acfn.jpg", "https://i.etsystatic.com/68188082/r/il/0bd3f5/8803678149/il_fullxfull.8803678149_nful.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4604779440/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Cross Name Necklace, Personalized Pendant for Women and Men, Custom Faith Jewelry, Birthday Gift", "sku": "4604779440", "description": "Carry your devotion and individuality wherever you go with an elegant cross name necklace designed to celebrate your unique journey. This meaningful piece brings personal identity and spiritual symbolism together in a graceful, everyday statement. Custom personalized name centerpiece. Flanked by delicate accent crosses. Elegant layered look or standalone. Thoughtful customized birthday gift idea. Available in polished metallic finishes", "image": ["https://i.etsystatic.com/68188082/r/il/0c0ec6/8755867882/il_fullxfull.8755867882_ogw0.jpg", "https://i.etsystatic.com/68188082/r/il/0c04ea/8755867824/il_fullxfull.8755867824_qdcs.jpg", "https://i.etsystatic.com/68188082/r/il/c7a200/8803677797/il_fullxfull.8803677797_n6zf.jpg", "https://i.etsystatic.com/68188082/r/il/5acd6f/8803678037/il_fullxfull.8803678037_acfn.jpg", "https://i.etsystatic.com/68188082/r/il/0bd3f5/8803678149/il_fullxfull.8803678149_nful.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Necklaces", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4604779440/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,7 +167,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -175,7 +179,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

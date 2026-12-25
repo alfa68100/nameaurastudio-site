@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="32.89">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Braided Name Bracelet, Custom Engraved Vegan Leather ID Band for Men Women, Magnetic Clasp", "sku": "4632056722", "description": "Custom name bracelet featuring a braided vegan leather band and a sleek stainless steel plate made to hold your custom message, initials, or meaningful date. Whether worn as matching couple bands or a daily signature piece, it delivers understated style tailored with your personal story. Braided PU (vegan) leather band paired with a smooth stainless steel plate. Available in versatile two-tone silver with white or bold all-black finish. Custom laser engraving tailored with your text, name, or milestone date", "image": ["https://i.etsystatic.com/68188082/r/il/3a56ed/8979210180/il_fullxfull.8979210180_e9m3.jpg", "https://i.etsystatic.com/68188082/r/il/1a2f98/8979210140/il_fullxfull.8979210140_39q0.jpg", "https://i.etsystatic.com/68188082/r/il/91d4f9/9027016135/il_fullxfull.9027016135_mygg.jpg", "https://i.etsystatic.com/68188082/r/il/2c1304/8979210300/il_fullxfull.8979210300_hgd7.jpg", "https://i.etsystatic.com/68188082/r/il/093407/8979210338/il_fullxfull.8979210338_4mqc.jpg", "https://i.etsystatic.com/68188082/r/il/e34e7b/9027016277/il_fullxfull.9027016277_pb55.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4632056722/", "price": "32.89", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Braided Name Bracelet, Custom Engraved Vegan Leather ID Band for Men Women, Magnetic Clasp", "sku": "4632056722", "description": "Custom name bracelet featuring a braided vegan leather band and a sleek stainless steel plate made to hold your custom message, initials, or meaningful date. Whether worn as matching couple bands or a daily signature piece, it delivers understated style tailored with your personal story. Braided PU (vegan) leather band paired with a smooth stainless steel plate. Available in versatile two-tone silver with white or bold all-black finish. Custom laser engraving tailored with your text, name, or milestone date", "image": ["https://i.etsystatic.com/68188082/r/il/3a56ed/8979210180/il_fullxfull.8979210180_e9m3.jpg", "https://i.etsystatic.com/68188082/r/il/1a2f98/8979210140/il_fullxfull.8979210140_39q0.jpg", "https://i.etsystatic.com/68188082/r/il/91d4f9/9027016135/il_fullxfull.9027016135_mygg.jpg", "https://i.etsystatic.com/68188082/r/il/2c1304/8979210300/il_fullxfull.8979210300_hgd7.jpg", "https://i.etsystatic.com/68188082/r/il/093407/8979210338/il_fullxfull.8979210338_4mqc.jpg", "https://i.etsystatic.com/68188082/r/il/e34e7b/9027016277/il_fullxfull.9027016277_pb55.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Bracelets", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4632056722/", "price": "32.89", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,7 +179,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -187,7 +191,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

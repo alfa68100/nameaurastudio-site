@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="27.29">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Picture Signet Ring for Men and Women, Custom Photo Oval Band, Memorial Anniversary Gift", "sku": "4607460026", "description": "Keep your most cherished memory close at hand with this custom photo signet ring, designed to showcase your favorite picture in a sleek, timeless silhouette. Whether honoring a milestone anniversary, remembering a beloved family member, or celebrating your favorite snapshot together, this personalized ring turns an everyday accessory into an emotional keepsake that both men and women can treasure. Custom image placement right on the smooth oval signet face. Available in three classic finishes to match any personal wardrobe. Unisex profile suited for everyday styling on any finger. Meaningful sentiment designed to preserve special moments forever", "image": ["https://i.etsystatic.com/68188082/r/il/341432/8825755893/il_fullxfull.8825755893_mf9n.jpg", "https://i.etsystatic.com/68188082/r/il/fad8b0/8777927548/il_fullxfull.8777927548_4glx.jpg", "https://i.etsystatic.com/68188082/r/il/5f49af/8825756063/il_fullxfull.8825756063_prmx.jpg", "https://i.etsystatic.com/68188082/r/il/476b00/8825756119/il_fullxfull.8825756119_n87t.jpg", "https://i.etsystatic.com/68188082/r/il/6f024d/8777927480/il_fullxfull.8777927480_dmuy.jpg", "https://i.etsystatic.com/68188082/r/il/f9298e/8777927606/il_fullxfull.8777927606_ch0l.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4607460026/", "price": "27.29", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Picture Signet Ring for Men and Women, Custom Photo Oval Band, Memorial Anniversary Gift", "sku": "4607460026", "description": "Keep your most cherished memory close at hand with this custom photo signet ring, designed to showcase your favorite picture in a sleek, timeless silhouette. Whether honoring a milestone anniversary, remembering a beloved family member, or celebrating your favorite snapshot together, this personalized ring turns an everyday accessory into an emotional keepsake that both men and women can treasure. Custom image placement right on the smooth oval signet face. Available in three classic finishes to match any personal wardrobe. Unisex profile suited for everyday styling on any finger. Meaningful sentiment designed to preserve special moments forever", "image": ["https://i.etsystatic.com/68188082/r/il/341432/8825755893/il_fullxfull.8825755893_mf9n.jpg", "https://i.etsystatic.com/68188082/r/il/fad8b0/8777927548/il_fullxfull.8777927548_4glx.jpg", "https://i.etsystatic.com/68188082/r/il/5f49af/8825756063/il_fullxfull.8825756063_prmx.jpg", "https://i.etsystatic.com/68188082/r/il/476b00/8825756119/il_fullxfull.8825756119_n87t.jpg", "https://i.etsystatic.com/68188082/r/il/6f024d/8777927480/il_fullxfull.8777927480_dmuy.jpg", "https://i.etsystatic.com/68188082/r/il/f9298e/8777927606/il_fullxfull.8777927606_ch0l.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Rings", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4607460026/", "price": "27.29", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -179,7 +183,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

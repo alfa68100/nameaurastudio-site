@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="27.99">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Angel Wing Photo Necklace, Custom Picture Pendant for Men, Memorial Keepsake Gift", "sku": "4598529089", "description": "Keep your most cherished memories close to your heart every single day with this angel wing photo necklace. Designed to honor the people and moments that matter most, this custom pendant turns your favorite picture into a personal statement of devotion and love. Spotlights your favorite personal photo. Eye-catching frame accented with cubic zirconia. Comfortable feel for everyday wear. Meaningful keepsake to honor loved ones", "image": ["https://i.etsystatic.com/68188082/r/il/028e5e/8751462947/il_fullxfull.8751462947_8o23.jpg", "https://i.etsystatic.com/68188082/r/il/c45b8c/8751462585/il_fullxfull.8751462585_d3ak.jpg", "https://i.etsystatic.com/68188082/r/il/037d9d/8751462787/il_fullxfull.8751462787_ah65.jpg", "https://i.etsystatic.com/68188082/r/il/170863/8751462675/il_fullxfull.8751462675_bwni.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4598529089/", "price": "27.99", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Angel Wing Photo Necklace, Custom Picture Pendant for Men, Memorial Keepsake Gift", "sku": "4598529089", "description": "Keep your most cherished memories close to your heart every single day with this angel wing photo necklace. Designed to honor the people and moments that matter most, this custom pendant turns your favorite picture into a personal statement of devotion and love. Spotlights your favorite personal photo. Eye-catching frame accented with cubic zirconia. Comfortable feel for everyday wear. Meaningful keepsake to honor loved ones", "image": ["https://i.etsystatic.com/68188082/r/il/028e5e/8751462947/il_fullxfull.8751462947_8o23.jpg", "https://i.etsystatic.com/68188082/r/il/c45b8c/8751462585/il_fullxfull.8751462585_d3ak.jpg", "https://i.etsystatic.com/68188082/r/il/037d9d/8751462787/il_fullxfull.8751462787_ah65.jpg", "https://i.etsystatic.com/68188082/r/il/170863/8751462675/il_fullxfull.8751462675_bwni.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Necklaces", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4598529089/", "price": "27.99", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -177,7 +181,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>

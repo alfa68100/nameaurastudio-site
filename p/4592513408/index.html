@@ -15,7 +15,7 @@
 <meta property="product:price:amount" content="26.59">
 <meta property="product:price:currency" content="EUR">
 <meta property="og:availability" content="instock">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Photo Signet Ring for Men and Women, Custom Picture Memorial Keepsake, Round or Square Design", "sku": "4592513408", "description": "Keep a cherished memory right at your fingertips with this custom photo ring, featuring your favorite picture centered on a classic signet band. Whether you wish to carry a family portrait, a photo of your partner, a beloved pet, or a treasured memorial snapshot, this statement piece transforms a personal image into wearable everyday sentiment. Your favorite photo printed in full color on the front. Crafted from sturdy stainless steel designed for everyday wear. Two classic shapes: Round or Square, in Silver or Gold color. US ring sizes 7 through 12 to suit men and women. A deeply meaningful keepsake or thoughtful gift for a loved one", "image": ["https://i.etsystatic.com/68188082/r/il/dd56e5/8702394487/il_fullxfull.8702394487_dd4m.jpg", "https://i.etsystatic.com/68188082/r/il/ed5f7b/8702394667/il_fullxfull.8702394667_2wxa.jpg", "https://i.etsystatic.com/68188082/r/il/10d7fc/8654570216/il_fullxfull.8654570216_66hb.jpg", "https://i.etsystatic.com/68188082/r/il/44d5b9/8654570376/il_fullxfull.8654570376_hz0n.jpg", "https://i.etsystatic.com/68188082/r/il/3f691c/8702394851/il_fullxfull.8702394851_kv7b.jpg", "https://i.etsystatic.com/68188082/r/il/70b89b/8777973438/il_fullxfull.8777973438_76m5.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4592513408/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Photo Signet Ring for Men and Women, Custom Picture Memorial Keepsake, Round or Square Design", "sku": "4592513408", "description": "Keep a cherished memory right at your fingertips with this custom photo ring, featuring your favorite picture centered on a classic signet band. Whether you wish to carry a family portrait, a photo of your partner, a beloved pet, or a treasured memorial snapshot, this statement piece transforms a personal image into wearable everyday sentiment. Your favorite photo printed in full color on the front. Crafted from sturdy stainless steel designed for everyday wear. Two classic shapes: Round or Square, in Silver or Gold color. US ring sizes 7 through 12 to suit men and women. A deeply meaningful keepsake or thoughtful gift for a loved one", "image": ["https://i.etsystatic.com/68188082/r/il/dd56e5/8702394487/il_fullxfull.8702394487_dd4m.jpg", "https://i.etsystatic.com/68188082/r/il/ed5f7b/8702394667/il_fullxfull.8702394667_2wxa.jpg", "https://i.etsystatic.com/68188082/r/il/10d7fc/8654570216/il_fullxfull.8654570216_66hb.jpg", "https://i.etsystatic.com/68188082/r/il/44d5b9/8654570376/il_fullxfull.8654570376_hz0n.jpg", "https://i.etsystatic.com/68188082/r/il/3f691c/8702394851/il_fullxfull.8702394851_kv7b.jpg", "https://i.etsystatic.com/68188082/r/il/70b89b/8777973438/il_fullxfull.8777973438_76m5.jpg"], "brand": {"@type": "Brand", "name": "NameAuraStudio"}, "category": "Rings", "offers": {"@type": "Offer", "url": "https://nameaurastudio.com/p/4592513408/", "price": "26.59", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}}</script>
 <meta name="theme-color" content="#fbf0ea">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,11 @@ const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const load=()=>{if(on)return;on=true;
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk("load",TAG);pintrk("page");const pp=location.pathname.match(/^\/p\/(\d+)/);if(pp)pintrk("track","pagevisit",{line_items:[{product_id:pp[1]}]});};
+pintrk("load",TAG);pintrk("page");const it=item();if(it)pintrk("track","pagevisit",it);};
+/* Product facts come from the page's own schema.org block, never from the visitor. */
+const item=()=>{const pp=location.pathname.match(/^\/p\/(\d+)/);if(!pp)return null;const li={product_id:pp[1],product_quantity:1,product_brand:"NameAuraStudio"},o={};
+try{for(const x of document.querySelectorAll('script[type="application/ld+json"]')){const d=JSON.parse(x.textContent);if(d["@type"]!=="Product")continue;li.product_name=d.name;const f=[].concat(d.offers||[])[0]||{},p=+(f.price||f.lowPrice);if(p){li.product_price=p;o.value=p;o.currency=f.priceCurrency||"EUR"}if(d.category)li.product_category=d.category}}catch(e){}
+o.order_quantity=1;o.line_items=[li];return o};
 const ck=document.getElementById("ck");
 const show=()=>{ck.hidden=false};
 document.getElementById("ckyes").onclick=()=>{set("yes");ck.hidden=true;load()};
@@ -174,7 +178,7 @@ document.getElementById("ckno").onclick=()=>{set("no");ck.hidden=true;if(on)loca
 document.getElementById("ckopen").onclick=show;
 const c=get(); if(c==="yes")load(); else if(c!=="no")show();
 document.addEventListener("click",e=>{const a=e.target.closest('a[href*="etsy.com"]');if(!a||!on)return;
-const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",{lead_type:"etsy_click",property:m?m[1]:"shop"})},true);
+const m=a.href.match(/listing\/(\d+)/);pintrk("track","lead",Object.assign({},item()||{},{value:undefined,order_quantity:undefined,lead_type:"etsy_click",property:m?m[1]:"shop"}))},true);
 })();
 </script>
 </body>
