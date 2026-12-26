@@ -1,5 +1,6 @@
 # NameAuraStudio günlük TikTok videosu
 Hesap **@nameaurastudio** (Alfa 25 Aralık 2026'da onayladı). Günde 1 video: Instagram'da çıkan videonun aynısı, aynı yazı.
+**Özel video:** `tiktok.json` içindeki `ozel` listesi (Alfa'nın onayladığı, yalnız TikTok için yapılan videolar) sırada öne geçer; betik çıktısında `"ozel": true` yazar. Instagram'da çıkmamış olması normaldir, olduğu gibi yayınla.
 1. `git pull` (tam geçmiş gerekli, `--depth` kullanma), sonra `python3 video/tiktok.py`. "DUR" derse dur; sebebi Alfa'ya kısaca yaz.
 2. Claude in Chrome: https://www.tiktok.com/tiktokstudio/content aç. Hesap nameaurastudio değilse ya da oturum kapalıysa DUR, Alfa'ya yaz (şifre girme). Bu yazı listede zaten varsa tekrar yükleme, 5'e geç.
 3. https://www.tiktok.com/tiktokstudio/upload → file input'a `file_upload` (dosya /home/claude/tiktok altında) → "Yüklendi" yazısını bekle. Açıklamadaki dosya adını sil, `yazi`yı yapıştır (sonuna bir boşluk).

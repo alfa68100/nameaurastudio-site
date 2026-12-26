@@ -14,6 +14,10 @@ if "--bitti" in sys.argv:
     json.dump(t, open(D, "w"), indent=1, ensure_ascii=False); print("yazıldı", i); sys.exit()
 if any(x["tarih"] == bugun for x in t["yayinlanan"]): print("DUR: bugün TikTok'ta zaten yayınlandı"); sys.exit()
 var = {x["id"] for x in t["yayinlanan"]}
+ozel = [x for x in t.get("ozel", []) if x["id"] not in var]  # Alfa'nin onayladigi, yalniz TikTok'a ozel videolar once
+if ozel:
+    x = ozel[0]; os.makedirs(HEDEF, exist_ok=True); v = open(f"{K}/tiktok-ozel/{x['id']}.mp4", "rb").read(); open(f"{HEDEF}/{x['id']}.mp4", "wb").write(v)
+    print(json.dumps({"id": x["id"], "dosya": f"{HEDEF}/{x['id']}.mp4", "boyut": len(v), "yazi": x["yazi"], "ozel": True}, ensure_ascii=False, indent=1)); sys.exit()
 sira = [x["id"] for x in json.load(open(os.path.join(K, "plan.json")))["yayinlanan"] if x["id"] not in var]
 if not sira: print("DUR: Instagram'da çıkmış, TikTok'ta olmayan video yok"); sys.exit()
 i = sira[0]; os.makedirs(HEDEF, exist_ok=True); yol = f"video/hazir/{i}.mp4"; video = yazi = None
