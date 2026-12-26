@@ -2,11 +2,6 @@
  "not": "Siradan ilk 'hazir', yoksa 'sira' listesinin ilki yayinlanir. Yayinlanan 'yayinlanan' listesine tarihle eklenir.",
  "hazir": [
   {
-   "id": 4597511955,
-   "dosya": "hazir/4597511955.mp4",
-   "yazi": "Your name, with a butterfly for your birth month. Pick from 30 fonts, in gold or silver color. Which month is yours? Shop the link in bio: nameaurastudio.com #namenecklace #butterflynecklace #birthmonth #personalizedgift"
-  },
-  {
    "id": 4641128838,
    "dosya": "hazir/4641128838.mp4",
    "yazi": "Coins, cards and your initials, all in one tiny leather purse. Up to 5 characters, stamped in gold or silver foil, in 15 leather colors. Shop the link in bio: nameaurastudio.com #coinpurse #leathergoods #personalizedgift #initials"
@@ -95,6 +90,10 @@
   {
    "id": 4588160331,
    "tarih": "2026-12-25"
+  },
+  {
+   "id": 4597511955,
+   "tarih": "2026-12-26"
   }
  ]
 }
