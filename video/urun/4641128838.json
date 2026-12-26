@@ -1,47 +1,31 @@
 {
  "id": 4641128838,
+ "sinema": 1,
+ "metal": "yok",
+ "ton": -2,
+ "cin": 1.6,
  "kes": [
   0,
-  2.4,
-  6.6,
-  9.0,
-  11.4
+  2.7,
+  4.3,
+  5.9,
+  8.5
  ],
  "sahneler": [
   {
-   "foto": "../../foto/4641128838/0.jpg",
-   "odak": [
-    640,
-    1160
-   ],
-   "zoom": [
-    1.0,
-    1.1
-   ],
-   "yazi": [
-    "Coins, cards,",
-    "and your initials."
-   ],
-   "an": [
-    0.0,
-    0.35
-   ]
-  },
-  {
-   "foto": "../../foto/4641128838/0.jpg",
+   "foto": 0,
    "odak": [
     1275,
     1440
    ],
    "zoom": [
-    1.0,
-    1.22
+    1.7,
+    1.3
    ],
-   "etiket": "Your text",
-   "yazilan": "SARA",
-   "sinir": 5,
-   "acik": 1,
-   "kazihiz": 0.3,
+   "pan": [
+    -20,
+    16
+   ],
    "kazima": [
     [
      1305,
@@ -51,12 +35,12 @@
      4
     ]
    ],
+   "sari": 126,
    "esik": 45,
    "klon": [
     170,
     -190
    ],
-   "sari": 126,
    "disla": [
     [
      1420,
@@ -74,56 +58,97 @@
      1545,
      1640
     ]
+   ],
+   "kivilcim": 0,
+   "kazisure": 1.5,
+   "yazi": [
+    [
+     "Whose name",
+     0
+    ],
+    [
+     "goes on this one?",
+     0
+    ]
    ]
   },
   {
-   "foto": "../../foto/4641128838/2.jpg",
+   "foto": 2,
    "odak": [
     618,
-    640
+    560
+   ],
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "pan": [
+    22,
+    -20
+   ],
+   "bulanik": 0.5,
+   "yazi": [
+    [
+     "Coins and cards",
+     0
+    ],
+    [
+     "in one tiny purse.",
+     0.25
+    ]
+   ]
+  },
+  {
+   "foto": 4,
+   "odak": [
+    600,
+    560
+   ],
+   "zoom": [
+    1.2,
+    1.02
+   ],
+   "pan": [
+    -22,
+    20
+   ],
+   "bulanik": 0.5,
+   "yazi": [
+    [
+     "Real leather.",
+     0
+    ],
+    [
+     "15 colors.",
+     0.3
+    ]
+   ]
+  },
+  {
+   "foto": 0,
+   "odak": [
+    1030,
+    1330
    ],
    "zoom": [
     1.0,
     1.08
    ],
-   "yazi": [
-    "Slips into your",
-    "bag or pocket."
+   "pan": [
+    -20,
+    20
    ],
-   "an": [
-    0.0,
-    0.35
+   "bulanik": 0.6,
+   "yazi": [
+    [
+     "Up to 5 letters,",
+     0.1
+    ],
+    [
+     "gold or silver foil.",
+     0.35
+    ]
    ]
-  },
-  {
-   "foto": "../../foto/4641128838/1.jpg",
-   "odak": [
-    592,
-    430
-   ],
-   "zoom": [
-    1.08,
-    1.0
-   ],
-   "yazi": [
-    "15 leather colors.",
-    "Which one is you?"
-   ],
-   "an": [
-    0.0,
-    0.45
-   ],
-   "kutu": [
-    0,
-    330,
-    1000,
-    1000
-   ],
-   "merkez": 0.62
   }
- ],
- "son": [
-  "Genuine cowhide leather,",
-  "stamped with your initials."
  ]
 }

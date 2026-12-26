@@ -1,72 +1,147 @@
 {
  "id": 4648490852,
+ "sinema": 1,
+ "metal": "altin",
+ "ton": 0,
+ "cin": 1.5,
  "kes": [
   0,
-  4.2,
-  7.8,
-  11.4
+  1.6,
+  3.3,
+  5.0,
+  6.7,
+  9.0
  ],
  "sahneler": [
   {
-   "foto": "../../foto/4648490852/0.jpg",
+   "foto": 0,
    "odak": [
-    945,
+    780,
+    980
+   ],
+   "zoom": [
+    2.5,
+    2.1
+   ],
+   "pan": [
+    -24,
+    18
+   ],
+   "r": 260,
+   "yazi": [
+    [
+     "Your name here.",
+     0
+    ]
+   ]
+  },
+  {
+   "foto": 0,
+   "odak": [
+    1160,
+    1070
+   ],
+   "zoom": [
+    2.1,
+    2.6
+   ],
+   "pan": [
+    22,
+    -20
+   ],
+   "r": 260,
+   "yazi": [
+    [
+     "Whose name here?",
+     0
+    ]
+   ]
+  },
+  {
+   "foto": 1,
+   "odak": [
+    1290,
+    960
+   ],
+   "zoom": [
+    2.0,
+    2.35
+   ],
+   "pan": [
+    -26,
+    26
+   ],
+   "r": 300,
+   "bulanik": 0.4,
+   "yazi": [
+    [
+     "A heart in each",
+     0
+    ],
+    [
+     "birth month color.",
+     0.25
+    ]
+   ]
+  },
+  {
+   "foto": 2,
+   "odak": [
+    720,
+    1080
+   ],
+   "zoom": [
+    1.12,
+    1.12
+   ],
+   "pan": [
+    26,
+    -26
+   ],
+   "r": 620,
+   "bulanik": 0.4,
+   "metal": "gumus",
+   "yazi": [
+    [
+     "Gold color",
+     0
+    ],
+    [
+     "or silver color.",
+     0.25
+    ]
+   ],
+   "odak2": [
+    1180,
+    1090
+   ]
+  },
+  {
+   "foto": 0,
+   "odak": [
+    950,
     1060
    ],
    "zoom": [
     1.0,
-    1.16
+    1.06
    ],
+   "pan": [
+    -20,
+    20
+   ],
+   "r": 420,
    "yazi": [
-    "Two names,",
-    "one infinity."
-   ],
-   "an": [
-    0.0,
-    0.7
-   ]
-  },
-  {
-   "foto": "../../foto/4648490852/5.jpg",
-   "odak": [
-    955,
-    1080
-   ],
-   "zoom": [
-    1.0,
-    1.03
-   ],
-   "yazi": [
-    "Or one name",
-    "and one stone."
-   ],
-   "an": [
-    0.05,
-    0.6
-   ]
-  },
-  {
-   "foto": "../../foto/4648490852/6.jpg",
-   "odak": [
-    955,
-    1080
-   ],
-   "zoom": [
-    1.03,
-    1.0
-   ],
-   "yazi": [
-    "Pick the heart for",
-    "your birth month."
-   ],
-   "an": [
-    0.0,
-    0.6
+    [
+     "Two names.",
+     0.1
+    ],
+    [
+     "One infinity.",
+     0.4
+    ]
    ]
   }
  ],
- "son": [
-  "Gold or silver color.",
-  "Up to 10 letters per name."
- ]
+ "renk0": 20
 }

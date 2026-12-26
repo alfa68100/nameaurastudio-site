@@ -1,11 +1,155 @@
 {
  "id": 4597315398,
- "kes": [0, 2.4, 6.6, 9.0, 11.4],
- "sahneler": [
-  {"foto": "../../foto/4597315398/1.jpg", "odak": [650, 590], "zoom": [1.0, 1.18], "yazi": ["Some words belong", "on her wrist."], "an": [0.0, 0.35]},
-  {"foto": "../../foto/4597315398/0.jpg", "odak": [627, 975], "zoom": [1.26, 1.38], "etiket": "Your engraving", "yazilan": "Forever & Always", "sinir": 25, "kazima": [[408, 940, 590, 996, 7], [598, 950, 650, 998, 3], [654, 946, 848, 1012, 6]], "esik": 45},
-  {"foto": "../../foto/4597315398/2.jpg", "odak": [650, 630], "zoom": [1.45, 1.15], "yazi": ["25 characters.", "Make them count."], "an": [0.0, 0.45]},
-  {"foto": "../../foto/4597315398/4.jpg", "odak": [660, 660], "zoom": [1.0, 1.15], "yazi": ["Gold or silver color.", "Your words come next."], "an": [0.0, 0.35]}
+ "sinema": 1,
+ "metal": "altin",
+ "ton": 3,
+ "cin": 2.1,
+ "kes": [
+  0,
+  2.9,
+  4.6,
+  6.2,
+  8.8
  ],
- "son": ["12 fonts, optional symbols.", "Made to order for you."]
+ "sahneler": [
+  {
+   "foto": 0,
+   "odak": [
+    627,
+    1040
+   ],
+   "zoom": [
+    1.85,
+    1.5
+   ],
+   "pan": [
+    -20,
+    16
+   ],
+   "r": 330,
+   "kazima": [
+    [
+     408,
+     940,
+     590,
+     996,
+     7
+    ],
+    [
+     598,
+     950,
+     650,
+     998,
+     3
+    ],
+    [
+     654,
+     946,
+     848,
+     1012,
+     6
+    ]
+   ],
+   "esik": 45,
+   "kazisure": 2.1,
+   "yazi": [
+    [
+     "What would you",
+     0
+    ],
+    [
+     "write on hers?",
+     0
+    ]
+   ],
+   "temizle": [
+    [
+     395,
+     480,
+     860,
+     548
+    ]
+   ]
+  },
+  {
+   "foto": 1,
+   "odak": [
+    650,
+    590
+   ],
+   "zoom": [
+    1.3,
+    1.6
+   ],
+   "pan": [
+    24,
+    -20
+   ],
+   "r": 200,
+   "yazi": [
+    [
+     "A name. A date.",
+     0
+    ],
+    [
+     "A promise.",
+     0.25
+    ]
+   ]
+  },
+  {
+   "foto": 2,
+   "odak": [
+    650,
+    630
+   ],
+   "zoom": [
+    1.6,
+    1.3
+   ],
+   "pan": [
+    -24,
+    20
+   ],
+   "r": 200,
+   "metal": "gumus",
+   "yazi": [
+    [
+     "Gold color",
+     0
+    ],
+    [
+     "or silver color.",
+     0.25
+    ]
+   ]
+  },
+  {
+   "foto": 1,
+   "odak": [
+    650,
+    590
+   ],
+   "zoom": [
+    1.0,
+    1.18
+   ],
+   "pan": [
+    -20,
+    20
+   ],
+   "r": 240,
+   "yazi": [
+    [
+     "Up to 25",
+     0.1
+    ],
+    [
+     "characters.",
+     0.35
+    ]
+   ]
+  }
+ ],
+ "renk0": 19
 }
