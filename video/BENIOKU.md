@@ -1,12 +1,11 @@
 # NameAuraStudio günlük video: Instagram + TikTok, AYNI video, sabah 09:00
-Alfa 26 Aralık 2026'da kararlaştırdı: günde 1 video, iki yerde aynısı, hepsi sinematik tarzda. Hesaplar: Instagram **nameaura.studio**, TikTok **@nameaurastudio**. `sinema.py` üretir, `gunluk.py` sırayı tutar (`plan.json` + `tiktok.json`; elle düzenleme).
+Alfa 26 Aralık 2026'da kararlaştırdı: günde 1 video, iki yerde aynısı, hepsi sinematik tarzda. İki ayrı görev var: Instagram 08:52 (**nameaura.studio**, bu dosya), TikTok 09:04 (**@nameaurastudio**, TIKTOK.md). `sinema.py` üretir, `gunluk.py` ikisine de aynı videoyu verir (json dosyalarını elle yayınlandı diye düzenleme).
 
-## Günlük adımlar
-1. `git pull`, `python3 video/gunluk.py`. "DUR" derse dur. Çıktıdaki `instagram`/`tiktok` true olan yerde tekrar yayınlama.
-2. **Instagram** (Claude in Chrome): https://www.instagram.com/nameaura.studio/ aç, oturumun nameaura.studio olduğunu doğrula ("Profili düzenle" görünür); `__k3nan68__` ya da kapalıysa Instagram'ı atla, Alfa'ya yaz. Bu video zaten varsa tekrar yayınlama. "Yeni oluştur" → pencere ([role=dialog]) içindeki file input'a `file_upload` (3,8 MB sınırı) → kırpma simgesi → **9:16 / Orijinal** → İleri → İleri → açıklamaya `yazi` → **AI etiketi AÇIK**, Facebook paylaşımı **KAPALI** → Paylaş → "paylaşıldı" → profilde gör. Sonra `python3 video/gunluk.py --bitti ig`.
-3. **TikTok**: TIKTOK.md'deki adımlar. Sonra `python3 video/gunluk.py --bitti tt`.
-4. Her `--bitti`den sonra hemen commit + `git pull --rebase` + `git push origin HEAD:video-kaynak` (yarıda kalırsa ikinci kez yayınlanmasın). Açtığın sekmeleri kapat.
-5. `sonraki_hazir` 3'ten azsa `sira`nın ilk ürününden YENİ video üret (aşağıda), `hazir`ın SONUNA ekle, push et, Alfa'ya dosyayı göster.
+## Günlük adımlar (Instagram görevi)
+1. `git pull`, `python3 video/gunluk.py --temizle`, sonra `python3 video/gunluk.py ig`. "DUR: ... zaten yayınlandı" derse yayınlama, 4'e geç.
+2. Hemen yayınla, video üretimiyle vakit kaybetme (09:04'te TikTok görevi aynı Chrome'u kullanacak). Claude in Chrome: https://www.instagram.com/nameaura.studio/ aç, oturumun nameaura.studio olduğunu doğrula ("Profili düzenle" görünür); `__k3nan68__` ya da kapalıysa DUR, Alfa'ya yaz. Bu video zaten varsa tekrar yayınlama. "Yeni oluştur" → pencere ([role=dialog]) içindeki file input'a `file_upload` (3,8 MB sınırı) → kırpma simgesi → **9:16 / Orijinal** → İleri → İleri → açıklamaya `yazi` → **AI etiketi AÇIK**, Facebook paylaşımı **KAPALI** → Paylaş → "paylaşıldı" → profilde gör. Sekmeyi kapat.
+3. `python3 video/gunluk.py ig --bitti`, commit, `git pull --rebase`, `git push origin HEAD:video-kaynak`.
+4. Yayınlanmamış hazır video 3'ten azsa `sira`nın ilk ürününden yenisini üret (aşağıda), `hazir`ın SONUNA ekle, push et, Alfa'ya dosyayı göster.
 
 ## Yeni ürün videosu üretme
 - Fotoğraflar: ürünün `fotolar` url'leri main dalındaki `data/vitrin.json`da. `istek.json`a `{"id","fotolar"}` ekle, push et; Action 1 dk içinde `foto/<id>/N.jpg` indirir, sonra pull.
