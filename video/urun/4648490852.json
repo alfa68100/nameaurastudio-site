@@ -1,0 +1,72 @@
+{
+ "id": 4648490852,
+ "kes": [
+  0,
+  4.2,
+  7.8,
+  11.4
+ ],
+ "sahneler": [
+  {
+   "foto": "../../foto/4648490852/0.jpg",
+   "odak": [
+    945,
+    1060
+   ],
+   "zoom": [
+    1.0,
+    1.16
+   ],
+   "yazi": [
+    "Two names,",
+    "one infinity."
+   ],
+   "an": [
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "foto": "../../foto/4648490852/5.jpg",
+   "odak": [
+    955,
+    1080
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "yazi": [
+    "Or one name",
+    "and one stone."
+   ],
+   "an": [
+    0.05,
+    0.6
+   ]
+  },
+  {
+   "foto": "../../foto/4648490852/6.jpg",
+   "odak": [
+    955,
+    1080
+   ],
+   "zoom": [
+    1.03,
+    1.0
+   ],
+   "yazi": [
+    "Pick the heart for",
+    "your birth month."
+   ],
+   "an": [
+    0.0,
+    0.6
+   ]
+  }
+ ],
+ "son": [
+  "Gold or silver color.",
+  "Up to 10 letters per name."
+ ]
+}
