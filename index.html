@@ -63,7 +63,13 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <nav class="nav" aria-label="Main"><a href="#shop" data-go="n">Necklaces</a><a href="#shop" data-go="b">Bracelets</a><a href="#shop" data-go="r">Rings</a><a href="#shop" data-go="l">Leather</a></nav>
 <a class="logo" href="#top">NameAura<span>Studio</span></a>
 <a class="shop" href="https://www.etsy.com/shop/NameAuraStudio">Visit our Etsy shop</a>
-</div></header>
+</div>
+<script>
+/* Prices as Etsy shows them: EU and UK visitors see VAT included, everyone else before tax. */
+window.NAV=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const t={"Europe/Brussels":21,"Europe/Amsterdam":21,"Europe/Berlin":19,"Europe/Busingen":19,"Europe/Paris":20,"Europe/Madrid":21,"Europe/Rome":22,"Europe/Vienna":20,"Europe/Dublin":23,"Europe/Copenhagen":25,"Europe/Stockholm":25,"Europe/Helsinki":25.5,"Europe/Warsaw":23,"Europe/Lisbon":23,"Europe/Luxembourg":17,"Europe/Prague":21,"Europe/Athens":24,"Europe/London":20};return t[z]||0})();
+window.NAP=(sale,list)=>{const hd=x=>Math.ceil(x*100-.5-1e-6)/100,L=+(list||sale),g=Math.round(L*(100+NAV)+1e-6)/100;return[(list?hd(g*Math.round(sale/L*100)/100):g).toFixed(2),list?g.toFixed(2):""]};
+</script></header>
 <style>
 .hero{background:var(--velvet);color:#fff;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(760px,calc(100vh - 72px))}
 .hv{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,5vw,84px) clamp(32px,5vw,70px);background:radial-gradient(90% 70% at 62% 22%,#245a4a 0,transparent 70%),radial-gradient(70% 50% at 8% 78%,#1b4a3d 0,transparent 70%),var(--velvet)}
@@ -77,9 +83,9 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .try input{flex:1;background:transparent;border:0;color:#fff;padding:0 18px;min-height:56px;font-size:17px;outline-offset:-3px}
 .try input::placeholder{color:#a9bcb3}
 .hero small{display:block;margin-top:12px;color:#a9bcb3;font-size:13.5px}
-.hps{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:6px}
+.hps{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .hp{position:relative;overflow:hidden;background:#174136}
-.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}.hp.r img{object-position:90% 50%!important}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}.hp.r{grid-column:2}.hp:first-child{grid-row:1/3}.hp.r img{object-position:78% 46%!important}.hp.l img{object-position:50% 78%!important}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hps{order:-1;height:72vw;max-height:480px;gap:4px}.hp img{object-position:64% 60%}.neck{min-height:142px;overflow:hidden}.hero h1{font-size:32px;margin-bottom:8px}.hero p{font-size:15.5px;line-height:1.5;margin-bottom:16px}.try .btn{padding:0 18px}.hv{padding-bottom:36px}}
 </style>
 <section class="hero" id="top">
@@ -91,7 +97,7 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <form class="try" id="try"><input id="nin" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name" aria-label="Type a name to see it as a necklace"><button class="btn g">See necklaces</button></form>
 <small>A lettering preview. Each piece shows its own fonts and finishes.</small>
 </div>
-<div class="hps"><a class="hp" href="/p/4597511955/" aria-label="Birth Month Butterfly Name Necklace"><img src="https://i.etsystatic.com/68188082/r/il/f2ac08/8695057394/il_1588xN.8695057394_3tps.jpg" onerror="this.onerror=null;this.src='/img/h-necklace.jpg'" alt="Woman in an emerald velvet dress wearing a gold name necklace reading Madeline" fetchpriority="high"></a><a class="hp r" href="/p/4586240757/" aria-label="Square Initial Signet Ring"><img src="https://i.etsystatic.com/68188082/r/il/972536/8717742769/il_1588xN.8717742769_d45s.jpg" onerror="this.onerror=null;this.src='/img/p58.jpg'" alt="Man wearing a square gold signet ring engraved with the initial D"></a></div>
+<div class="hps"><a class="hp" href="/p/4597511955/" aria-label="Birth Month Butterfly Name Necklace"><img src="https://i.etsystatic.com/68188082/r/il/f2ac08/8695057394/il_1588xN.8695057394_3tps.jpg" onerror="this.onerror=null;this.src='/img/h-necklace.jpg'" alt="Woman in an emerald velvet dress wearing a gold name necklace reading Madeline" fetchpriority="high"></a><a class="hp r" href="/p/4586240757/" aria-label="Square Initial Signet Ring"><img src="https://i.etsystatic.com/68188082/r/il/972536/8717742769/il_1588xN.8717742769_d45s.jpg" onerror="this.onerror=null;this.src='/img/p58.jpg'" alt="Man wearing a square gold signet ring engraved with the initial D"></a><a class="hp r l" href="/p/4641584691/" aria-label="Long Zip Leather Wallet"><img src="https://i.etsystatic.com/68188082/r/il/d9f29a/9097646111/il_1588xN.9097646111_cjap.jpg" onerror="this.onerror=null;this.src='/img/h-wallet.jpg'" alt="Pink and brown leather zip wallets with gold initials"></a></div>
 </section>
 
 <style>
@@ -149,7 +155,7 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <section class="sec" id="shop"><div class="w">
 <h2>The collection</h2>
 <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div><label class="find"><input id="hq" type="search" placeholder="Search: locket, initials, couples" aria-label="Search the collection"></label></div>
-<p class="cnt" id="cnt"></p>
+<p class="cnt"><span id="cnt"></span> <span id="vt"></span></p>
 <div class="pg" id="grid"></div>
 <div class="more"><button class="btn" id="more" type="button" hidden></button></div>
 </div></section>
@@ -161,7 +167,7 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .lea p{margin:0 0 26px;color:#43514a;font-size:17px;max-width:42ch}
 @media(max-width:760px){.lea{grid-template-columns:minmax(0,1fr)}.lea img{min-height:0;aspect-ratio:1.15}}
 </style>
-<section class="lea"><img src="https://i.etsystatic.com/68188082/r/il/aee246/9094634789/il_1588xN.9094634789_nhzp.jpg" onerror="this.onerror=null;this.src='/img/h-pouch.jpg'" alt="Green and blue leather pouches with gold initials" loading="lazy">
+<section class="lea"><img src="https://i.etsystatic.com/68188082/r/il/ea0c6e/9094634635/il_1588xN.9094634635_id7i.jpg" onerror="this.onerror=null;this.src='/img/h-pouch.jpg'" alt="Green and blue leather pouches with gold initials" loading="lazy">
 <div><h2>Leather that carries their initials</h2><p>Card holders, wallets, pouches and a small bucket bag in genuine leather, stamped in gold or silver foil.</p><a class="btn" href="#shop" data-go="l">Shop leather</a></div></section>
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,5vw,80px);margin:34px 0 0;padding:0;list-style:none;counter-reset:s}
@@ -223,7 +229,7 @@ const G={her:"For her",him:"For him",couple:"For two",mom:"For mom",kids:"For li
 Promise.all([fetch("/products.json").then(r=>r.json()),fetch("/data/prices.json").then(r=>r.json()).catch(()=>({}))]).then(([P,R])=>{
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const by=id=>P.find(p=>p.id===id),im=id=>(by(id)||P[0]).img;
-const card=p=>{const r=R[p.id];return `<a class="pc" href="/p/${p.id}/"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="620">${p.new?'<span class="bd">New</span>':""}</div><h3>${esc(p.t)}</h3><p>${r?`From €${r[0]}${r[1]?` <s>€${r[1]}</s>`:""}`:C[p.c]}</p></a>`};
+const card=p=>{const r=R[p.id]&&NAP(...R[p.id]);return `<a class="pc" href="/p/${p.id}/"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="620">${p.new?'<span class="bd">New</span>':""}</div><h3>${esc(p.t)}</h3><p>${r?`From €${r[0]}${r[1]?` <s>€${r[1]}</s>`:""}`:C[p.c]}</p></a>`};
 $("circ").innerHTML=[["n",4648490852],["b",4648467290],["r",4595808153],["l",4641085128]].map(([k,i])=>`<button data-go="${k}"><span class="f"><img src="${im(i)}" alt="" loading="lazy"></span><b>${C[k]}</b><span><span>${P.filter(p=>p.c===k).length} pieces</span></span></button>`).join("");
 $("best").innerHTML=[4649497716,4648491175,4596519039,4597378006,4586483250,4648955459,4649505453,4588014988].map(by).filter(Boolean).map(card).join("");
 const W=[["her",4596952327],["him",4598529089],["couple",4649497716],["mom",4648491175],["kids",4607560987],["memory",4585843424]];
@@ -237,7 +243,7 @@ $("tabs").innerHTML=[["all","All"],...Object.entries(C)].map(([k,l])=>`<button d
 const draw=()=>{const L=P.filter(p=>(cur==="all"||p.c===cur)&&(!tag||p.g.includes(tag))&&(!q||(p.t+" "+C[p.c]+" "+p.g).toLowerCase().includes(q)));
 $("grid").innerHTML=(all?L:L.slice(0,STEP)).map(card).join("")||`<p>Nothing matches “${esc(q)}”. Try locket, initials or couples.</p>`;
 const m=$("more");m.hidden=all||L.length<=STEP;m.textContent=`Show all ${L.length} pieces`;
-const c=$("cnt");c.textContent=(tag?G[tag]+", ":"")+(q?"“"+q+"”, ":"")+L.length+(L.length===1?" piece ":" pieces ");
+const c=$("cnt");$("vt").textContent=NAV?"Prices include VAT.":"Prices are before local taxes.";c.textContent=(tag?G[tag]+", ":"")+(q?"“"+q+"”, ":"")+L.length+(L.length===1?" piece ":" pieces ");
 if(tag||q){const x=document.createElement("button");x.textContent="Clear";x.onclick=()=>{tag="";q="";$("hq").value="";draw()};c.append(x)}
 document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur))};
 const go=(c,t)=>{cur=c;tag=t||"";q="";$("hq").value="";all=false;draw();$("shop").scrollIntoView()};

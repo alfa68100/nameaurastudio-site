@@ -82,7 +82,13 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <nav class="nav" aria-label="Main"><a href="/#shop" data-go="n">Necklaces</a><a href="/#shop" data-go="b">Bracelets</a><a href="/#shop" data-go="r">Rings</a><a href="/#shop" data-go="l">Leather</a></nav>
 <a class="logo" href="/#top">NameAura<span>Studio</span></a>
 <a class="shop" href="https://www.etsy.com/shop/NameAuraStudio">Visit our Etsy shop</a>
-</div></header>
+</div>
+<script>
+/* Prices as Etsy shows them: EU and UK visitors see VAT included, everyone else before tax. */
+window.NAV=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const t={"Europe/Brussels":21,"Europe/Amsterdam":21,"Europe/Berlin":19,"Europe/Busingen":19,"Europe/Paris":20,"Europe/Madrid":21,"Europe/Rome":22,"Europe/Vienna":20,"Europe/Dublin":23,"Europe/Copenhagen":25,"Europe/Stockholm":25,"Europe/Helsinki":25.5,"Europe/Warsaw":23,"Europe/Lisbon":23,"Europe/Luxembourg":17,"Europe/Prague":21,"Europe/Athens":24,"Europe/London":20};return t[z]||0})();
+window.NAP=(sale,list)=>{const hd=x=>Math.ceil(x*100-.5-1e-6)/100,L=+(list||sale),g=Math.round(L*(100+NAV)+1e-6)/100;return[(list?hd(g*Math.round(sale/L*100)/100):g).toFixed(2),list?g.toFixed(2):""]};
+</script></header>
 <main class="w"><nav class="bc"><a href="/">Home</a> / Shipping, returns & contact</nav><div class="txt">
 <h1>Shipping, returns & contact</h1>
 <h2>Orders and payment</h2>

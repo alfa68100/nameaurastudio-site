@@ -86,15 +86,21 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <nav class="nav" aria-label="Main"><a href="/#shop" data-go="n">Necklaces</a><a href="/#shop" data-go="b">Bracelets</a><a href="/#shop" data-go="r">Rings</a><a href="/#shop" data-go="l">Leather</a></nav>
 <a class="logo" href="/#top">NameAura<span>Studio</span></a>
 <a class="shop" href="https://www.etsy.com/shop/NameAuraStudio">Visit our Etsy shop</a>
-</div></header>
+</div>
+<script>
+/* Prices as Etsy shows them: EU and UK visitors see VAT included, everyone else before tax. */
+window.NAV=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const t={"Europe/Brussels":21,"Europe/Amsterdam":21,"Europe/Berlin":19,"Europe/Busingen":19,"Europe/Paris":20,"Europe/Madrid":21,"Europe/Rome":22,"Europe/Vienna":20,"Europe/Dublin":23,"Europe/Copenhagen":25,"Europe/Stockholm":25,"Europe/Helsinki":25.5,"Europe/Warsaw":23,"Europe/Lisbon":23,"Europe/Luxembourg":17,"Europe/Prague":21,"Europe/Athens":24,"Europe/London":20};return t[z]||0})();
+window.NAP=(sale,list)=>{const hd=x=>Math.ceil(x*100-.5-1e-6)/100,L=+(list||sale),g=Math.round(L*(100+NAV)+1e-6)/100;return[(list?hd(g*Math.round(sale/L*100)/100):g).toFixed(2),list?g.toFixed(2):""]};
+</script></header>
 <main class="w">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#shop-n">Necklaces</a> / Engraved Dog Tag Necklace</nav>
 <div class="pd">
 <div><img class="main" id="mi" src="https://i.etsystatic.com/68188082/r/il/efb9ae/8666550979/il_1588xN.8666550979_dev1.jpg" alt="A tattooed man with a beard wearing a black mock-neck shirt and a polished silver dog tag necklace against a plain white background.">
 <div class="th" id="th"><button type="button" aria-pressed="true" aria-label="Photo 1" data-full="https://i.etsystatic.com/68188082/r/il/efb9ae/8666550979/il_1588xN.8666550979_dev1.jpg"><img src="https://i.etsystatic.com/68188082/r/il/efb9ae/8666550979/il_340x270.8666550979_dev1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 2" data-full="https://i.etsystatic.com/68188082/r/il/266397/8618725840/il_1588xN.8618725840_hp5n.jpg"><img src="https://i.etsystatic.com/68188082/r/il/266397/8618725840/il_340x270.8618725840_hp5n.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 3" data-full="https://i.etsystatic.com/68188082/r/il/d2421f/8666551155/il_1588xN.8666551155_os1p.jpg"><img src="https://i.etsystatic.com/68188082/r/il/d2421f/8666551155/il_340x270.8666551155_os1p.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 4" data-full="https://i.etsystatic.com/68188082/r/il/07e3b3/8618726004/il_1588xN.8618726004_gr1o.jpg"><img src="https://i.etsystatic.com/68188082/r/il/07e3b3/8618726004/il_340x270.8618726004_gr1o.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 5" data-full="https://i.etsystatic.com/68188082/r/il/61ea45/8618726094/il_1588xN.8618726094_ar3w.jpg"><img src="https://i.etsystatic.com/68188082/r/il/61ea45/8618726094/il_340x270.8618726094_ar3w.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 6" data-full="https://i.etsystatic.com/68188082/r/il/4c929d/8666551403/il_1588xN.8666551403_sawq.jpg"><img src="https://i.etsystatic.com/68188082/r/il/4c929d/8666551403/il_340x270.8666551403_sawq.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 7" data-full="https://i.etsystatic.com/68188082/r/il/44d50b/8666551487/il_1588xN.8666551487_sx2w.jpg"><img src="https://i.etsystatic.com/68188082/r/il/44d50b/8666551487/il_340x270.8666551487_sx2w.jpg" alt="" loading="lazy"></button></div></div>
 <div><h1>Custom Dog Tag Necklace for Men and Women, Engraved Stainless Steel Pendant, Silver or Black</h1>
-<p class="price">€27.29 <s>€38.99</s></p>
-<p class="pn">Current Etsy sale price for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
+<p class="price" id="pr" data-s="27.29" data-l="38.99">€27.29 <s>€38.99</s></p>
+<p class="pn">Current Etsy sale price for the lowest-priced option, <span id="tx">before local taxes</span>. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="https://www.etsy.com/listing/4587907715">Personalize & order on Etsy</a>
 <p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
@@ -122,8 +128,9 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 </div></div></div>
 <section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also like</h2><div class="rel"><a href="/p/4585057763/"><img src="/img/p19.jpg" alt="" loading="lazy">Engraved Guitar Pick Necklace</a><a href="/p/4648955207/"><img src="/img/4648955207.jpg" alt="" loading="lazy">Old English Name Necklace</a><a href="/p/4590327425/"><img src="/img/p12.jpg" alt="" loading="lazy">Engraved Bead Cuban Chain Necklace</a><a href="/p/4587892689/"><img src="/img/p17.jpg" alt="" loading="lazy">Round Glass Photo Locket</a></div></section>
 </main>
-<div class="buy"><b>€27.29</b><a class="btn" href="https://www.etsy.com/listing/4587907715">Personalize on Etsy</a></div>
+<div class="buy"><b id="pb">€27.29</b><a class="btn" href="https://www.etsy.com/listing/4587907715">Personalize on Etsy</a></div>
 <script>
+if(NAV){const g=i=>document.getElementById(i),p=g("pr"),v=NAP(p.dataset.s,p.dataset.l);p.innerHTML="€"+v[0]+(v[1]?" <s>€"+v[1]+"</s>":"");g("pb").textContent="€"+v[0];g("tx").textContent="VAT included"}
 document.getElementById("th").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;document.getElementById("mi").src=b.dataset.full;document.querySelectorAll("#th button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 </script>
 <style>

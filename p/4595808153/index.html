@@ -86,15 +86,21 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <nav class="nav" aria-label="Main"><a href="/#shop" data-go="n">Necklaces</a><a href="/#shop" data-go="b">Bracelets</a><a href="/#shop" data-go="r">Rings</a><a href="/#shop" data-go="l">Leather</a></nav>
 <a class="logo" href="/#top">NameAura<span>Studio</span></a>
 <a class="shop" href="https://www.etsy.com/shop/NameAuraStudio">Visit our Etsy shop</a>
-</div></header>
+</div>
+<script>
+/* Prices as Etsy shows them: EU and UK visitors see VAT included, everyone else before tax. */
+window.NAV=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const t={"Europe/Brussels":21,"Europe/Amsterdam":21,"Europe/Berlin":19,"Europe/Busingen":19,"Europe/Paris":20,"Europe/Madrid":21,"Europe/Rome":22,"Europe/Vienna":20,"Europe/Dublin":23,"Europe/Copenhagen":25,"Europe/Stockholm":25,"Europe/Helsinki":25.5,"Europe/Warsaw":23,"Europe/Lisbon":23,"Europe/Luxembourg":17,"Europe/Prague":21,"Europe/Athens":24,"Europe/London":20};return t[z]||0})();
+window.NAP=(sale,list)=>{const hd=x=>Math.ceil(x*100-.5-1e-6)/100,L=+(list||sale),g=Math.round(L*(100+NAV)+1e-6)/100;return[(list?hd(g*Math.round(sale/L*100)/100):g).toFixed(2),list?g.toFixed(2):""]};
+</script></header>
 <main class="w">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#shop-r">Rings</a> / Vintage Initial Signet Ring</nav>
 <div class="pd">
 <div><img class="main" id="mi" src="https://i.etsystatic.com/68188082/r/il/99d807/8680935782/il_1588xN.8680935782_ktuy.jpg" alt="Initial Signet Ring for Men, Custom Vintage Letter Band, Personalized Gift for Him">
 <div class="th" id="th"><button type="button" aria-pressed="true" aria-label="Photo 1" data-full="https://i.etsystatic.com/68188082/r/il/99d807/8680935782/il_1588xN.8680935782_ktuy.jpg"><img src="https://i.etsystatic.com/68188082/r/il/99d807/8680935782/il_340x270.8680935782_ktuy.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 2" data-full="https://i.etsystatic.com/68188082/r/il/b472f0/8728712203/il_1588xN.8728712203_q6ex.jpg"><img src="https://i.etsystatic.com/68188082/r/il/b472f0/8728712203/il_340x270.8728712203_q6ex.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 3" data-full="https://i.etsystatic.com/68188082/r/il/6ba6c5/8680924392/il_1588xN.8680924392_cw6n.jpg"><img src="https://i.etsystatic.com/68188082/r/il/6ba6c5/8680924392/il_340x270.8680924392_cw6n.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 4" data-full="https://i.etsystatic.com/68188082/r/il/7f2b76/8680928216/il_1588xN.8680928216_65k7.jpg"><img src="https://i.etsystatic.com/68188082/r/il/7f2b76/8680928216/il_340x270.8680928216_65k7.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 5" data-full="https://i.etsystatic.com/68188082/r/il/771d61/8728743655/il_1588xN.8728743655_9nym.jpg"><img src="https://i.etsystatic.com/68188082/r/il/771d61/8728743655/il_340x270.8728743655_9nym.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 6" data-full="https://i.etsystatic.com/68188082/r/il/4a8df2/8777972486/il_1588xN.8777972486_t0hv.jpg"><img src="https://i.etsystatic.com/68188082/r/il/4a8df2/8777972486/il_340x270.8777972486_t0hv.jpg" alt="" loading="lazy"></button></div></div>
 <div><h1>Initial Signet Ring for Men, Custom Vintage Letter Band, Personalized Gift for Him</h1>
-<p class="price">€26.59 <s>€37.99</s></p>
-<p class="pn">Current Etsy sale price for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
+<p class="price" id="pr" data-s="26.59" data-l="37.99">€26.59 <s>€37.99</s></p>
+<p class="pn">Current Etsy sale price for the lowest-priced option, <span id="tx">before local taxes</span>. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="https://www.etsy.com/listing/4595808153">Personalize & order on Etsy</a>
 <p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
@@ -119,8 +125,9 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 </div></div></div>
 <section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also like</h2><div class="rel"><a href="/p/4586902885/"><img src="/img/p56.jpg" alt="" loading="lazy">Black Cable Band Ring</a><a href="/p/4586240757/"><img src="/img/p58.jpg" alt="" loading="lazy">Square Initial Signet Ring</a><a href="/p/4649505453/"><img src="/img/4649505453.jpg" alt="" loading="lazy">Personalized Spinner Ring</a><a href="/p/4595841954/"><img src="/img/p53.jpg" alt="" loading="lazy">Chunky Signet Ring</a></div></section>
 </main>
-<div class="buy"><b>€26.59</b><a class="btn" href="https://www.etsy.com/listing/4595808153">Personalize on Etsy</a></div>
+<div class="buy"><b id="pb">€26.59</b><a class="btn" href="https://www.etsy.com/listing/4595808153">Personalize on Etsy</a></div>
 <script>
+if(NAV){const g=i=>document.getElementById(i),p=g("pr"),v=NAP(p.dataset.s,p.dataset.l);p.innerHTML="€"+v[0]+(v[1]?" <s>€"+v[1]+"</s>":"");g("pb").textContent="€"+v[0];g("tx").textContent="VAT included"}
 document.getElementById("th").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;document.getElementById("mi").src=b.dataset.full;document.querySelectorAll("#th button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 </script>
 <style>

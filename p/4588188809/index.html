@@ -86,15 +86,21 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <nav class="nav" aria-label="Main"><a href="/#shop" data-go="n">Necklaces</a><a href="/#shop" data-go="b">Bracelets</a><a href="/#shop" data-go="r">Rings</a><a href="/#shop" data-go="l">Leather</a></nav>
 <a class="logo" href="/#top">NameAura<span>Studio</span></a>
 <a class="shop" href="https://www.etsy.com/shop/NameAuraStudio">Visit our Etsy shop</a>
-</div></header>
+</div>
+<script>
+/* Prices as Etsy shows them: EU and UK visitors see VAT included, everyone else before tax. */
+window.NAV=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const t={"Europe/Brussels":21,"Europe/Amsterdam":21,"Europe/Berlin":19,"Europe/Busingen":19,"Europe/Paris":20,"Europe/Madrid":21,"Europe/Rome":22,"Europe/Vienna":20,"Europe/Dublin":23,"Europe/Copenhagen":25,"Europe/Stockholm":25,"Europe/Helsinki":25.5,"Europe/Warsaw":23,"Europe/Lisbon":23,"Europe/Luxembourg":17,"Europe/Prague":21,"Europe/Athens":24,"Europe/London":20};return t[z]||0})();
+window.NAP=(sale,list)=>{const hd=x=>Math.ceil(x*100-.5-1e-6)/100,L=+(list||sale),g=Math.round(L*(100+NAV)+1e-6)/100;return[(list?hd(g*Math.round(sale/L*100)/100):g).toFixed(2),list?g.toFixed(2):""]};
+</script></header>
 <main class="w">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#shop-n">Necklaces</a> / Heart Photo Locket Necklace</nav>
 <div class="pd">
 <div><img class="main" id="mi" src="https://i.etsystatic.com/68188082/r/il/dcb150/9134045857/il_1588xN.9134045857_dbgc.jpg" alt="Open gold heart locket necklace displaying a custom family photo inside the right side and an engraved heart design on the left, set on a cream fabric and marble surface with dried flowers and a gift box.">
 <div class="th" id="th"><button type="button" aria-pressed="true" aria-label="Photo 1" data-full="https://i.etsystatic.com/68188082/r/il/dcb150/9134045857/il_1588xN.9134045857_dbgc.jpg"><img src="https://i.etsystatic.com/68188082/r/il/dcb150/9134045857/il_340x270.9134045857_dbgc.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 2" data-full="https://i.etsystatic.com/68188082/r/il/35e34c/8620828186/il_1588xN.8620828186_b3v6.jpg"><img src="https://i.etsystatic.com/68188082/r/il/35e34c/8620828186/il_340x270.8620828186_b3v6.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 3" data-full="https://i.etsystatic.com/68188082/r/il/ea4b7c/8620828218/il_1588xN.8620828218_siw8.jpg"><img src="https://i.etsystatic.com/68188082/r/il/ea4b7c/8620828218/il_340x270.8620828218_siw8.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 4" data-full="https://i.etsystatic.com/68188082/r/il/301dac/8620828428/il_1588xN.8620828428_qwpp.jpg"><img src="https://i.etsystatic.com/68188082/r/il/301dac/8620828428/il_340x270.8620828428_qwpp.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 5" data-full="https://i.etsystatic.com/68188082/r/il/70a463/8620828272/il_1588xN.8620828272_qkgy.jpg"><img src="https://i.etsystatic.com/68188082/r/il/70a463/8620828272/il_340x270.8620828272_qkgy.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 6" data-full="https://i.etsystatic.com/68188082/r/il/bfce01/8668651029/il_1588xN.8668651029_b6lu.jpg"><img src="https://i.etsystatic.com/68188082/r/il/bfce01/8668651029/il_340x270.8668651029_b6lu.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 7" data-full="https://i.etsystatic.com/68188082/r/il/7d5f6f/8668651073/il_1588xN.8668651073_hv47.jpg"><img src="https://i.etsystatic.com/68188082/r/il/7d5f6f/8668651073/il_340x270.8668651073_hv47.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 8" data-full="https://i.etsystatic.com/68188082/r/il/f0dc66/8620828374/il_1588xN.8620828374_pkm9.jpg"><img src="https://i.etsystatic.com/68188082/r/il/f0dc66/8620828374/il_340x270.8620828374_pkm9.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 9" data-full="https://i.etsystatic.com/68188082/r/il/1b338c/9157136469/il_1588xN.9157136469_956c.jpg"><img src="https://i.etsystatic.com/68188082/r/il/1b338c/9157136469/il_340x270.9157136469_956c.jpg" alt="" loading="lazy"></button></div></div>
 <div><h1>Personalized Heart Locket Necklace for Women Men, Custom Photo Pendant, Keepsake Gift</h1>
-<p class="price">€29.39 <s>€41.99</s></p>
-<p class="pn">Current Etsy sale price for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
+<p class="price" id="pr" data-s="29.39" data-l="41.99">€29.39 <s>€41.99</s></p>
+<p class="pn">Current Etsy sale price for the lowest-priced option, <span id="tx">before local taxes</span>. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="https://www.etsy.com/listing/4588188809">Personalize & order on Etsy</a>
 <p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
@@ -122,8 +128,9 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 </div></div></div>
 <section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also like</h2><div class="rel"><a href="/p/4648490852/"><img src="/img/4648490852.jpg" alt="" loading="lazy">Infinity Birthstone Name Necklace</a><a href="/p/4588160331/"><img src="/img/p14.jpg" alt="" loading="lazy">Envelope Photo Locket Necklace</a><a href="/p/4587892689/"><img src="/img/p17.jpg" alt="" loading="lazy">Round Glass Photo Locket</a><a href="/p/4584854835/"><img src="/img/p20.jpg" alt="" loading="lazy">Engraved Heart Photo Locket</a></div></section>
 </main>
-<div class="buy"><b>€29.39</b><a class="btn" href="https://www.etsy.com/listing/4588188809">Personalize on Etsy</a></div>
+<div class="buy"><b id="pb">€29.39</b><a class="btn" href="https://www.etsy.com/listing/4588188809">Personalize on Etsy</a></div>
 <script>
+if(NAV){const g=i=>document.getElementById(i),p=g("pr"),v=NAP(p.dataset.s,p.dataset.l);p.innerHTML="€"+v[0]+(v[1]?" <s>€"+v[1]+"</s>":"");g("pb").textContent="€"+v[0];g("tx").textContent="VAT included"}
 document.getElementById("th").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;document.getElementById("mi").src=b.dataset.full;document.querySelectorAll("#th button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 </script>
 <style>

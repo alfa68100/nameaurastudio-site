@@ -164,8 +164,8 @@ for p in P:
 <div><img class="main" id="mi" src="{e(small(F[0]['url'], 'il_1588xN'))}" alt="{e(F[0]['alt'] or t)}">
 <div class="th" id="th">{th}</div></div>
 <div><h1>{e(t)}</h1>
-<p class="price">€{price}{f' <s>€{x["fiyat"]:.2f}</s>' if OFF else ""}</p>
-<p class="pn">{'Current Etsy sale price' if OFF else 'Etsy price'} for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
+<p class="price" id="pr" data-s="{price}" data-l="{f'{x["fiyat"]:.2f}' if OFF else ''}">€{price}{f' <s>€{x["fiyat"]:.2f}</s>' if OFF else ""}</p>
+<p class="pn">{'Current Etsy sale price' if OFF else 'Etsy price'} for the lowest-priced option, <span id="tx">before local taxes</span>. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="{etsy}">{"Personalize & order on Etsy" if stock else "See it on Etsy"}</a>
 <p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
@@ -179,8 +179,9 @@ for p in P:
 </div></div></div>
 <section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also like</h2><div class="rel">{"".join(f'<a href="/p/{q["id"]}/"><img src="/{q["img"]}" alt="" loading="lazy">{e(q["t"])}</a>' for q in rel)}</div></section>
 </main>
-<div class="buy"><b>€{price}</b><a class="btn" href="{etsy}">Personalize on Etsy</a></div>
+<div class="buy"><b id="pb">€{price}</b><a class="btn" href="{etsy}">Personalize on Etsy</a></div>
 <script>
+if(NAV){{const g=i=>document.getElementById(i),p=g("pr"),v=NAP(p.dataset.s,p.dataset.l);p.innerHTML="€"+v[0]+(v[1]?" <s>€"+v[1]+"</s>":"");g("pb").textContent="€"+v[0];g("tx").textContent="VAT included"}}
 document.getElementById("th").addEventListener("click",ev=>{{const b=ev.target.closest("button");if(!b)return;document.getElementById("mi").src=b.dataset.full;document.querySelectorAll("#th button").forEach(x=>x.setAttribute("aria-pressed",x===b))}});
 </script>"""
     page(f"p/{i}", f"{t} | NameAuraStudio", text[:155].rsplit(" ", 1)[0] + "…", main, extra, F[0]["url"], "product")
