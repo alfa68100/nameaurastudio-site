@@ -76,35 +76,37 @@ def days(x):
 I = open("index.html", encoding="utf-8").read()
 cut = lambda a, b, s=I: s[s.index(a):s.index(b, s.index(a)) + len(b)]
 fix = lambda s: re.sub(r'href="#', 'href="/#', re.sub(r'(src|href)="img/', r'\1="/img/', s))
-fonts = cut('<link rel="icon"', "<style>").replace("<style>", "")
+fonts = '<link rel="icon" href="img/favicon.png">\n'
 base = cut("<style>\n:root", "</style>")
-top = cut("<style>\n.trust{", "</header>"); top = re.sub(r'\s*<label class="find">.*?</label>', "", top, flags=re.S).replace(".cart{display:flex", ".cart{margin-left:auto;display:flex")
+top = cut("<style>\nheader{", "</header>")
 foot = cut("<style>\nfooter{", "</footer>").replace('id="yr"', "")
 ck = I[I.index('<div class="ck" id="ck"'):I.index("</body>")]
 priv = lambda s: s.replace('href="/#privacy"', 'href="#privacy"')
 top, foot, ck = fix(top), priv(fix(foot)), priv(fix(ck))
 
 CSS = """<style>
-.bc{font-size:14px;color:var(--mut);padding-top:22px}.bc a{color:inherit}
-.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding-block:20px clamp(40px,6vw,80px);align-items:start}
-.pd .main{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:22px}
-.th{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
-.th button{border:2px solid transparent;padding:0;background:none;border-radius:12px;overflow:hidden;cursor:pointer}
-.th button[aria-pressed=true]{border-color:var(--rose)}
+.bc{font-size:14px;color:var(--mut);padding-top:20px}.bc a{color:inherit;text-decoration:none}.bc a:hover{text-decoration:underline}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,5vw,84px);padding-block:18px clamp(56px,7vw,100px);align-items:start}
+.pd .main{width:100%;aspect-ratio:1;object-fit:contain;background:var(--card)}
+.th{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:thin}
+.th button{flex:0 0 76px;border:0;border-bottom:2px solid transparent;padding:0 0 4px;background:none;cursor:pointer}
+.th button[aria-pressed=true]{border-color:var(--ink)}
 .th img{aspect-ratio:1;object-fit:cover;width:100%}
-.pd h1{font-weight:800;font-size:clamp(25px,2.6vw,34px);line-height:1.18;letter-spacing:-.015em;margin:0 0 14px}
-.price{font-size:28px;font-weight:800;margin:0}
-.pn{font-size:14px;color:var(--mut);margin:4px 0 18px}
+.pd h1{font-size:clamp(26px,2.7vw,38px);line-height:1.18;margin:0 0 14px}
+.price{font-size:25px;margin:0}.price s{font-size:18px;color:var(--mut);margin-left:8px}
+.pn{font-size:14px;color:var(--mut);margin:4px 0 20px}
 .pd .btn{width:100%}
-.facts{list-style:none;margin:20px 0 0;padding:16px 20px;background:#fff;border-radius:16px;font-size:15px}
-.facts li{padding:5px 0}.facts a{color:var(--rose);font-weight:600}
-.desc{margin-top:24px}.desc h2,.txt h2{font-size:20px;letter-spacing:0;margin:28px 0 8px}
-.desc ul,.txt ul{margin:0;padding-left:20px}.desc li,.txt li{margin-bottom:5px}.desc p,.txt p{margin:0 0 12px}
-.txt{max-width:760px;padding-block:20px clamp(40px,6vw,80px)}.txt h1{font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;line-height:1.1;margin:0 0 18px}
-.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.rel a{text-decoration:none;background:#fff;border-radius:18px;padding:9px 9px 14px;font-weight:700;font-size:15px}
-.rel img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:12px;margin-bottom:9px}
-@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts{list-style:none;margin:24px 0 0;padding:0;font-size:15.5px;border-top:1px solid var(--line)}
+.facts li{padding:11px 0;border-bottom:1px solid var(--line)}
+.desc{margin-top:28px}.desc h2,.txt h2{font-size:23px;margin:32px 0 8px}
+.desc ul,.txt ul{margin:0;padding-left:18px}.desc li,.txt li{margin-bottom:6px}.desc p,.txt p{margin:0 0 12px}
+.txt{max-width:760px;padding-block:20px clamp(56px,7vw,100px)}.txt h1{font-size:clamp(32px,4vw,50px);line-height:1.1;margin:0 0 18px}
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px;margin-top:26px}
+.rel a{text-decoration:none;font:400 18px/1.3 Marcellus,serif}
+.rel img{aspect-ratio:4/5;object-fit:cover;width:100%;margin-bottom:12px}
+.buy{display:none}
+@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr);padding-top:12px}.pd .main{width:calc(100% + 2*max(4vw,20px));max-width:none;margin:0 calc(-1*max(4vw,20px))}.th button{flex-basis:62px}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px;gap:14px;align-items:center}.buy b{font:400 20px Marcellus,serif}.buy .btn{flex:1;min-height:50px;padding:0 12px}footer{padding-bottom:110px}}
 </style>"""
 
 def page(path, ttl, desc, main, extra="", ogimg=SITE + "/img/og.jpg", ogtype="website"):
@@ -123,7 +125,7 @@ def page(path, ttl, desc, main, extra="", ogimg=SITE + "/img/og.jpg", ogtype="we
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}/{path}/">
 <meta property="og:image" content="{e(ogimg)}">
-{extra}<meta name="theme-color" content="#fbf0ea">
+{extra}<meta name="theme-color" content="#0e2b23">
 {fix(fonts)}{base}
 {CSS}
 </head>
@@ -157,17 +159,17 @@ for p in P:
     rel = (sorted(same, key=lambda q: (-len(set(q["g"].split()) & set(p["g"].split())), ([z["id"] for z in P].index(q["id"]) - k) % len(P))))[:4]
     d = days(x)
     main = f"""<main class="w">
-<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#shop">{cn}</a> / {e(p['t'])}</nav>
+<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#shop-{p['c']}">{cn}</a> / {e(p['t'])}</nav>
 <div class="pd">
 <div><img class="main" id="mi" src="{e(small(F[0]['url'], 'il_1588xN'))}" alt="{e(F[0]['alt'] or t)}">
 <div class="th" id="th">{th}</div></div>
 <div><h1>{e(t)}</h1>
-<p class="price">€{price}</p>
+<p class="price">€{price}{f' <s>€{x["fiyat"]:.2f}</s>' if OFF else ""}</p>
 <p class="pn">{'Current Etsy sale price' if OFF else 'Etsy price'} for the lowest-priced option, before local taxes. Etsy shows the final price for your options and country.</p>
 <a class="btn" href="{etsy}">{"Personalize & order on Etsy" if stock else "See it on Etsy"}</a>
 <p class="pn" style="margin:12px 0 0"><b>Sold by NameAuraStudio.</b> Checkout opens in our own Etsy shop. We are the seller, not an affiliate.</p>
 <ul class="facts">
-<li><b>{"In stock" if stock else "Out of stock"}</b>{" · made to order" if stock else ""}</li>
+<li><b>{"In stock" if stock else "Out of stock"}</b>{", made to order" if stock else ""}</li>
 {f"<li>Ready to ship in {d}</li>" if d else ""}
 <li>Secure checkout on Etsy</li>
 <li><a href="/shipping-returns/">Shipping, returns & contact</a></li>
@@ -175,8 +177,9 @@ for p in P:
 <div class="desc">
 {body(x['description'])}
 </div></div></div>
-<section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also <i>like</i></h2><div class="rel">{"".join(f'<a href="/p/{q["id"]}/"><img src="/{q["img"]}" alt="" loading="lazy">{e(q["t"])}</a>' for q in rel)}</div></section>
+<section style="padding-bottom:clamp(44px,6vw,84px)"><h2>You may also like</h2><div class="rel">{"".join(f'<a href="/p/{q["id"]}/"><img src="/{q["img"]}" alt="" loading="lazy">{e(q["t"])}</a>' for q in rel)}</div></section>
 </main>
+<div class="buy"><b>€{price}</b><a class="btn" href="{etsy}">Personalize on Etsy</a></div>
 <script>
 document.getElementById("th").addEventListener("click",ev=>{{const b=ev.target.closest("button");if(!b)return;document.getElementById("mi").src=b.dataset.full;document.querySelectorAll("#th button").forEach(x=>x.setAttribute("aria-pressed",x===b))}});
 </script>"""
@@ -187,6 +190,7 @@ document.getElementById("th").addEventListener("click",ev=>{{const b=ev.target.c
                  "availability": "in stock" if stock else "out of stock", "condition": "new", "brand": "NameAuraStudio",
                  "google_product_category": gcat if p["c"] != "l" else gcat + (" > Handbags" if re.search(r"\bbag\b", p["t"], re.I) else " > Wallets & Money Clips"), "product_type": f"Personalized Gifts > {cn}"})
 
+json.dump({str(x["listing_id"]): [f"{now_price(x):.2f}", f'{x["fiyat"]:.2f}' if OFF else ""] for x in E.values() if x["fiyat"]}, open("data/prices.json", "w"))
 page("shipping-returns", "Shipping, Returns & Contact | NameAuraStudio", "How NameAuraStudio orders are made, shipped and supported, and how to reach us.", """<main class="w"><nav class="bc"><a href="/">Home</a> / Shipping, returns & contact</nav><div class="txt">
 <h1>Shipping, returns & contact</h1>
 <h2>Orders and payment</h2>
