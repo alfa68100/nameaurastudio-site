@@ -1,0 +1,11 @@
+{
+ "id": 4648491175, "sinema": 1, "metal": "altin", "ton": 2, "cin": 1.6, "renk0": 19, "doy": 80,
+ "kes": [0, 1.8, 3.8, 5.6, 7.0, 9.0],
+ "sahneler": [
+  {"foto": 0, "odak": [970, 1195], "zoom": [2.7, 2.3], "pan": [-24, 18], "r": 190, "yazi": [["Whose names", 0], ["would she wear?", 0]]},
+  {"foto": 0, "odak": [620, 930], "odak2": [1330, 890], "zoom": [2.0, 2.0], "pan": [22, -22], "r": 1000, "bulanik": 0.4, "metal": "yok", "yazi": [["2 to 6 names", 0], ["on one necklace.", 0.25]]},
+  {"foto": 1, "odak": [956, 1040], "odak2": [1150, 940], "zoom": [1.9, 2.05], "pan": [-24, 24], "r": 170, "bulanik": 0.4, "yazi": [["Each name is", 0], ["its own pendant.", 0.25]]},
+  {"foto": 2, "odak": [995, 990], "zoom": [1.35, 1.5], "pan": [22, -22], "r": 340, "bulanik": 0.4, "metal": "yok", "yazi": [["29 fonts", 0], ["to choose from.", 0.25]]},
+  {"foto": 3, "odak": [975, 1000], "zoom": [1.45, 1.2], "pan": [-20, 20], "r": 320, "bulanik": 0.5, "metal": "yok", "yazi": [["Her family,", 0.1], ["close to her heart.", 0.4]]}
+ ]
+}
