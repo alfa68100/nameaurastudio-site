@@ -77,9 +77,10 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .try input{flex:1;background:transparent;border:0;color:#fff;padding:0 18px;min-height:56px;font-size:17px;outline-offset:-3px}
 .try input::placeholder{color:#a9bcb3}
 .hero small{display:block;margin-top:12px;color:#a9bcb3;font-size:13.5px}
+.hps{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:6px}
 .hp{position:relative;overflow:hidden;background:#174136}
-.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hp{order:-1;aspect-ratio:1.42}.hp img{object-position:50% 72%}.neck{min-height:142px;overflow:hidden}.hero h1{font-size:32px;margin-bottom:8px}.hero p{font-size:15.5px;line-height:1.5;margin-bottom:16px}.try .btn{padding:0 18px}.hv{padding-bottom:36px}}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}.hp.r img{object-position:90% 50%!important}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hps{order:-1;height:72vw;max-height:480px;gap:4px}.hp img{object-position:64% 60%}.neck{min-height:142px;overflow:hidden}.hero h1{font-size:32px;margin-bottom:8px}.hero p{font-size:15.5px;line-height:1.5;margin-bottom:16px}.try .btn{padding:0 18px}.hv{padding-bottom:36px}}
 </style>
 <section class="hero" id="top">
 <div class="hv">
@@ -90,7 +91,7 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 <form class="try" id="try"><input id="nin" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name" aria-label="Type a name to see it as a necklace"><button class="btn g">See necklaces</button></form>
 <small>A lettering preview. Each piece shows its own fonts and finishes.</small>
 </div>
-<a class="hp" href="/p/4597511955/" aria-label="Birth Month Butterfly Name Necklace"><img src="https://i.etsystatic.com/68188082/r/il/f2ac08/8695057394/il_1588xN.8695057394_3tps.jpg" onerror="this.onerror=null;this.src='/img/h-necklace.jpg'" alt="Woman in an emerald velvet dress wearing a gold name necklace reading Madeline" fetchpriority="high"></a>
+<div class="hps"><a class="hp" href="/p/4597511955/" aria-label="Birth Month Butterfly Name Necklace"><img src="https://i.etsystatic.com/68188082/r/il/f2ac08/8695057394/il_1588xN.8695057394_3tps.jpg" onerror="this.onerror=null;this.src='/img/h-necklace.jpg'" alt="Woman in an emerald velvet dress wearing a gold name necklace reading Madeline" fetchpriority="high"></a><a class="hp r" href="/p/4586240757/" aria-label="Square Initial Signet Ring"><img src="https://i.etsystatic.com/68188082/r/il/972536/8717742769/il_1588xN.8717742769_d45s.jpg" onerror="this.onerror=null;this.src='/img/p58.jpg'" alt="Man wearing a square gold signet ring engraved with the initial D"></a></div>
 </section>
 
 <style>
@@ -116,7 +117,7 @@ header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 </style>
 <section class="sec"><div class="w"><div class="cats" id="circ"></div></div></section>
 <section class="sec" style="padding-top:0"><div class="w">
-<div class="hd"><h2>Worn close to the skin</h2><a class="tl" href="#shop" data-go="all">See all pieces</a></div>
+<div class="hd"><h2>Rings, names and initials</h2><a class="tl" href="#shop" data-go="all">See all pieces</a></div>
 <div class="pg" id="best"></div>
 </div></section>
 
@@ -223,14 +224,14 @@ Promise.all([fetch("/products.json").then(r=>r.json()),fetch("/data/prices.json"
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const by=id=>P.find(p=>p.id===id),im=id=>(by(id)||P[0]).img;
 const card=p=>{const r=R[p.id];return `<a class="pc" href="/p/${p.id}/"><div class="im"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" width="496" height="620">${p.new?'<span class="bd">New</span>':""}</div><h3>${esc(p.t)}</h3><p>${r?`From €${r[0]}${r[1]?` <s>€${r[1]}</s>`:""}`:C[p.c]}</p></a>`};
-$("circ").innerHTML=[["n",4648490852],["b",4648467290],["r",4586240757],["l",4641085128]].map(([k,i])=>`<button data-go="${k}"><span class="f"><img src="${im(i)}" alt="" loading="lazy"></span><b>${C[k]}</b><span><span>${P.filter(p=>p.c===k).length} pieces</span></span></button>`).join("");
-$("best").innerHTML=[4648491175,4588014988,4597378006,4648955459,4596952327,4596946984,4596916657,4596779469].map(by).filter(Boolean).map(card).join("");
+$("circ").innerHTML=[["n",4648490852],["b",4648467290],["r",4595808153],["l",4641085128]].map(([k,i])=>`<button data-go="${k}"><span class="f"><img src="${im(i)}" alt="" loading="lazy"></span><b>${C[k]}</b><span><span>${P.filter(p=>p.c===k).length} pieces</span></span></button>`).join("");
+$("best").innerHTML=[4649497716,4648491175,4596519039,4597378006,4586483250,4648955459,4649505453,4588014988].map(by).filter(Boolean).map(card).join("");
 const W=[["her",4596952327],["him",4598529089],["couple",4649497716],["mom",4648491175],["kids",4607560987],["memory",4585843424]];
 $("wl").insertAdjacentHTML("beforeend",W.map(([k],n)=>`<button data-tag="${k}" class="${n?"":"on"}">${G[k]}</button>`).join(""));
 $("wp").innerHTML=W.map(([,i],n)=>`<img src="${im(i)}" alt="" class="${n?"":"on"}" loading="lazy">`).join("");
 const pick=e=>{const b=e.target.closest("#wl button");if(!b)return;const B=[...document.querySelectorAll("#wl button")],n=B.indexOf(b);B.forEach(x=>x.classList.toggle("on",x===b));[...$("wp").children].forEach((x,m)=>x.classList.toggle("on",m===n))};
 $("wl").addEventListener("mouseover",pick);$("wl").addEventListener("focusin",pick);
-const TOP=[4648490852,4648467290,4597378006,4588188809,4649497716,4641085128,4648955207,4586240757,4588160331,4641584691,4632452846,4649505453];P.sort((a,b)=>(TOP.indexOf(a.id)+99)%99-(TOP.indexOf(b.id)+99)%99);
+const TOP=[4648490852,4586240757,4648467290,4649497716,4597378006,4595808153,4588188809,4649505453,4641085128,4596519039,4648955207,4632452846];P.sort((a,b)=>(TOP.indexOf(a.id)+99)%99-(TOP.indexOf(b.id)+99)%99);
 let cur="all",tag="",q="",all=false;const STEP=12;
 $("tabs").innerHTML=[["all","All"],...Object.entries(C)].map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
 const draw=()=>{const L=P.filter(p=>(cur==="all"||p.c===cur)&&(!tag||p.g.includes(tag))&&(!q||(p.t+" "+C[p.c]+" "+p.g).toLowerCase().includes(q)));
