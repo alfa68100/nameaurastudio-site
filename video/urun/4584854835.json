@@ -1,0 +1,9 @@
+{"id":4584854835,"sinema":1,"metal":"gumus","ton":2,"cin":1.4,"renk0":19,
+"kes":[0,1.8,3.4,5.1,6.8,9.0],
+"sahneler":[
+{"foto":0,"odak":[450,555],"zoom":[1.8,1.5],"pan":[-20,18],"r":150,"metal":"yok","bulanik":0.5,"yazi":[["Whose photo",0],["goes in this heart?",0]]},
+{"foto":0,"odak":[820,580],"zoom":[1.45,1.7],"pan":[20,-20],"r":160,"bulanik":0.5,"yazi":[["Closed, it keeps",0],["your secret.",0.25]]},
+{"foto":2,"odak":[930,940],"zoom":[1.35,1.6],"pan":[-20,20],"r":190,"metal":"yok","bulanik":0.5,"yazi":[["One photo or two,",0],["close to her heart.",0.25]]},
+{"foto":1,"odak":[620,720],"odak2":[1090,920],"zoom":[1.25,1.25],"pan":[24,-24],"r":560,"metal":"altin","bulanik":0.4,"yazi":[["Silver color",0],["or gold color.",0.3]]},
+{"foto":0,"odak":[308,560],"zoom":[1.0,1.0],"pan":[-14,14],"r":290,"metal":"yok","bulanik":0.3,"yazi":[["Add your words,",0.1],["up to 25 characters.",0.4]]}
+]}
