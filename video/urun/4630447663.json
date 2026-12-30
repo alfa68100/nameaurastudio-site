@@ -1,0 +1,11 @@
+{
+ "id": 4630447663, "sinema": 1, "metal": "altin", "ton": -2, "cin": 1.8, "renk0": 19, "doy": 110,
+ "kes": [0, 2.0, 3.8, 5.6, 7.0, 9.0],
+ "sahneler": [
+  {"foto": 0, "odak": [585, 690], "zoom": [1.5, 1.32], "pan": [-24, 20], "r": 260, "bulanik": 0.5, "yazi": [["Which month", 0], ["is hers?", 0]]},
+  {"foto": 0, "odak": [575, 600], "odak2": [620, 735], "zoom": [1.5, 1.75], "pan": [22, -22], "r": 240, "bulanik": 0.4, "yazi": [["Her name", 0], ["and her birthstone.", 0.25]]},
+  {"foto": 2, "odak": [400, 480], "odak2": [850, 800], "zoom": [1.2, 1.2], "pan": [-22, 22], "r": 1000, "bulanik": 0.3, "metal": "yok", "yazi": [["12 stone colors,", 0], ["one for each month.", 0.25]]},
+  {"foto": 1, "odak": [900, 1010], "zoom": [1.6, 1.75], "pan": [20, -20], "r": 300, "bulanik": 0.4, "metal": "yok", "yazi": [["An open cuff,", 0], ["easy to stack.", 0.25]]},
+  {"foto": 5, "odak": [860, 740], "zoom": [1.55, 1.2], "pan": [-20, 20], "r": 320, "bulanik": 0.4, "metal": "yok", "yazi": [["Her name,", 0.1], ["up to 8 characters.", 0.4]]}
+ ]
+}
