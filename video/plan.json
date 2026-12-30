@@ -2,11 +2,6 @@
  "not": "hazir'in ilki o gun Instagram+TikTok'ta AYNI yayinlanir (gunluk.py). hazir bosalmadan 'sira'dan yenisi uretilir.",
  "hazir": [
   {
-   "id": 4641128838,
-   "dosya": "hazir/4641128838.mp4",
-   "yazi": "Coins, cards and your initials, all in one tiny leather purse. Up to 5 characters, stamped in gold or silver foil, in 15 leather colors. Shop the link in bio: nameaurastudio.com #coinpurse #leathergoods #personalizedgift #initials"
-  },
-  {
    "id": 4648491175,
    "dosya": "hazir/4648491175.mp4",
    "yazi": "Every name she loves, on one chain. Choose 2 to 6 names, up to 10 letters each, in 29 fonts, gold or silver color. Whose names would be on hers? Shop the link in bio: nameaurastudio.com #namenecklace #familynecklace #giftformom #personalizedgift"
@@ -112,6 +107,10 @@
   {
    "id": 4641128838,
    "tarih": "2026-12-29"
+  },
+  {
+   "id": 4648491175,
+   "tarih": "2026-12-30"
   }
  ]
 }
