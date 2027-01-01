@@ -1,0 +1,11 @@
+{
+ "id": 4606194221, "sinema": 1, "metal": "gumus", "ton": -2, "cin": 1.5, "renk0": 19,
+ "kes": [0, 2.0, 4.1, 5.7, 7.3, 9.0],
+ "sahneler": [
+  {"foto": 2, "odak": [565, 1150], "zoom": [2.3, 1.95], "pan": [-20, 18], "r": 170, "metal": "yok", "bulanik": 0.4, "yazi": [["Whose photo would", 0], ["you hide in here?", 0]]},
+  {"foto": 6, "odak": [460, 1210], "odak2": [395, 1260], "zoom": [1.5, 1.45], "pan": [20, -20], "r": 170, "metal": "yok", "bulanik": 0.25, "yazi": [["Light reveals", 0], ["the hidden picture.", 0.25]]},
+  {"foto": 3, "odak": [840, 810], "zoom": [1.5, 1.75], "pan": [-20, 20], "r": 190, "metal": "yok", "bulanik": 0.5, "yazi": [["A secret", 0], ["on her wrist.", 0.25]]},
+  {"foto": 0, "odak": [680, 940], "zoom": [1.2, 1.1], "pan": [22, -20], "r": 300, "metal": "altin", "bulanik": 0.4, "yazi": [["Gold, rose gold", 0], ["or silver color.", 0.25]]},
+  {"foto": 2, "odak": [700, 950], "odak2": [830, 900], "zoom": [1.1, 1.0], "pan": [-16, 16], "r": 600, "metal": "yok", "bulanik": 0.25, "yazi": [["Upload your photo.", 0.1], ["We set it inside.", 0.4]]}
+ ]
+}
