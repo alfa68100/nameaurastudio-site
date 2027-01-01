@@ -1,64 +1,72 @@
 {
  "id": 4588188809,
+ "sinema": 1,
+ "metal": "altin",
+ "ton": 2,
+ "cin": 1.5,
+ "renk0": 19,
  "kes": [
   0,
-  2.4,
-  5.4,
-  9.6,
-  11.4
+  2,
+  4.4,
+  6,
+  7.6,
+  9.6
  ],
  "sahneler": [
   {
-   "foto": "../../foto/4588188809/2.jpg",
+   "foto": 0,
    "odak": [
-    925,
-    1330
+    930,
+    1290
    ],
    "zoom": [
-    1.0,
-    1.16
+    1.28,
+    1.15
+   ],
+   "pan": [
+    -20,
+    18
    ],
    "yazi": [
-    "This heart",
-    "has a secret."
+    [
+     "Who would you",
+     0
+    ],
+    [
+     "keep in here?",
+     0
+    ]
    ],
-   "an": [
-    0.0,
-    0.35
-   ]
+   "r": 480,
+   "bulanik": 0.4
   },
   {
-   "foto": "../../foto/4588188809/0.jpg",
-   "odak": [
-    915,
-    1330
-   ],
-   "zoom": [
-    1.0,
-    1.3
-   ],
-   "yazi": [
-    "Open it,",
-    "and there they are."
-   ],
-   "an": [
-    0.05,
-    0.9
-   ]
-  },
-  {
-   "foto": "../../foto/4588188809/3.jpg",
+   "foto": 3,
    "odak": [
     885,
     1330
    ],
    "zoom": [
-    1.05,
-    1.28
+    1.15,
+    1.35
    ],
-   "etiket": "Your engraving",
-   "yazilan": "Forever in my Heart",
-   "sinir": 20,
+   "pan": [
+    20,
+    -20
+   ],
+   "yazi": [
+    [
+     "Or wear",
+     0
+    ],
+    [
+     "your own words.",
+     0.25
+    ]
+   ],
+   "r": 380,
+   "bulanik": 0.4,
    "kazima": [
     [
      570,
@@ -107,37 +115,90 @@
      1170,
      1400
     ]
-   ]
+   ],
+   "kazisure": 1.7
   },
   {
-   "foto": "../../foto/4588188809/7.jpg",
-   "kutu": [
-    120,
-    235,
-    1735,
-    1965
-   ],
+   "foto": 6,
    "odak": [
-    795,
-    1240
+    880,
+    1400
    ],
-   "merkez": 0.62,
    "zoom": [
-    1.12,
-    1.0
+    1.1,
+    1.22
+   ],
+   "pan": [
+    -22,
+    22
    ],
    "yazi": [
-    "Always close",
-    "to your heart."
+    [
+     "Gold color",
+     0
+    ],
+    [
+     "or silver color.",
+     0.25
+    ]
    ],
-   "an": [
-    0.0,
-    0.25
-   ]
+   "r": 400,
+   "bulanik": 0.4
+  },
+  {
+   "foto": 7,
+   "odak": [
+    914,
+    1400
+   ],
+   "zoom": [
+    1.62,
+    1.8
+   ],
+   "pan": [
+    18,
+    -18
+   ],
+   "yazi": [
+    [
+     "Close to",
+     0
+    ],
+    [
+     "her heart.",
+     0.25
+    ]
+   ],
+   "r": 200,
+   "bulanik": 0.3,
+   "metal": "yok"
+  },
+  {
+   "foto": 0,
+   "odak": [
+    930,
+    1290
+   ],
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "pan": [
+    -20,
+    20
+   ],
+   "yazi": [
+    [
+     "Your photo inside",
+     0.1
+    ],
+    [
+     "or your engraving.",
+     0.4
+    ]
+   ],
+   "r": 480,
+   "bulanik": 0.4
   }
- ],
- "son": [
-  "Gold or silver color.",
-  "Made to order for you."
  ]
 }

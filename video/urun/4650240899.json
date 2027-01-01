@@ -1,0 +1,147 @@
+{
+ "id": 4650240899,
+ "sinema": 1,
+ "metal": "yok",
+ "ton": -3,
+ "cin": 1.6,
+ "kes": [
+  0,
+  2,
+  3.8,
+  5.5,
+  7.1,
+  9.1
+ ],
+ "sahneler": [
+  {
+   "foto": 20,
+   "odak": [
+    900,
+    1720
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "pan": [
+    -20,
+    18
+   ],
+   "yazi": [
+    [
+     "What would you",
+     0
+    ],
+    [
+     "engrave on his?",
+     0
+    ]
+   ],
+   "bulanik": 0.2
+  },
+  {
+   "foto": 5,
+   "odak": [
+    870,
+    900
+   ],
+   "zoom": [
+    1.25,
+    1.5
+   ],
+   "pan": [
+    22,
+    -20
+   ],
+   "yazi": [
+    [
+     "Matte black,",
+     0
+    ],
+    [
+     "beveled edges.",
+     0.25
+    ]
+   ],
+   "bulanik": 0.4
+  },
+  {
+   "foto": 0,
+   "odak": [
+    1120,
+    1180
+   ],
+   "zoom": [
+    1.6,
+    1.45
+   ],
+   "pan": [
+    -20,
+    20
+   ],
+   "yazi": [
+    [
+     "A secret date",
+     0
+    ],
+    [
+     "on the inside.",
+     0.25
+    ]
+   ],
+   "bulanik": 0.3
+  },
+  {
+   "foto": 1,
+   "odak": [
+    900,
+    1330
+   ],
+   "zoom": [
+    1.5,
+    1.75
+   ],
+   "pan": [
+    20,
+    -20
+   ],
+   "yazi": [
+    [
+     "A 6 mm band.",
+     0
+    ],
+    [
+     "US 5 to 12.",
+     0.25
+    ]
+   ],
+   "bulanik": 0.4
+  },
+  {
+   "foto": 20,
+   "odak": [
+    900,
+    1720
+   ],
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "pan": [
+    -20,
+    20
+   ],
+   "yazi": [
+    [
+     "Up to 15 characters",
+     0.1
+    ],
+    [
+     "outside and inside.",
+     0.4
+    ]
+   ],
+   "bulanik": 0.2
+  }
+ ]
+}
