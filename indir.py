@@ -7,5 +7,6 @@ for it in json.load(open('istek.json')):
         p=f"{k}/{n}.jpg"
         if os.path.exists(p): continue
         r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
-        im=ImageOps.exif_transpose(Image.open(io.BytesIO(urllib.request.urlopen(r,timeout=60).read()))).convert('RGB')
+        try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(urllib.request.urlopen(r,timeout=60).read()))).convert('RGB')
+        except Exception as e: print('ATLANDI',p,u,e); continue
         im.thumbnail((1900,2400)); im.save(p,quality=90)
