@@ -2,11 +2,6 @@
  "not": "hazir'in ilki o gun Instagram+TikTok'ta AYNI yayinlanir (gunluk.py). hazir bosalmadan 'sira'dan yenisi uretilir.",
  "hazir": [
   {
-   "id": 4584854835,
-   "dosya": "hazir/4584854835.mp4",
-   "yazi": "Whose photo would she carry? A heart locket that opens to one photo or two, with your words engraved, up to 25 characters (3 letters on the petite heart), in gold or silver color. Shop the link in bio: nameaurastudio.com #photolocket #locketnecklace #personalizedgift #giftforher"
-  },
-  {
    "id": 4630447663,
    "dosya": "hazir/4630447663.mp4",
    "yazi": "Which month is hers? Her name on one side of an open cuff, her birthstone color on the other. Up to 8 characters, 12 stone colors, 18K gold plated stainless steel. Shop the link in bio: nameaurastudio.com #birthstonebracelet #namebracelet #birthdaygift #personalizedgift"
@@ -121,6 +116,10 @@
   {
    "id": 4584854835,
    "tarih": "2027-01-01"
+  },
+  {
+   "id": 4630447663,
+   "tarih": "2027-01-02"
   }
  ]
 }
